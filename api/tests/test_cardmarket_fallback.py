@@ -138,7 +138,7 @@ def test_paid_gate_requires_a_claim_and_rechecks_the_owner_before_spending(direc
     headers = {'x-pokesingle-price-permit': 'p' * 43}
     first = client.post('/api/v1/cardmarket/escalations', json={'url': ENGLISH}, headers=headers)
     assert first.status_code == 200
-    repeated = client.post('/api/v1/cardmarket/escalations', json={'url': ENGLISH}, headers=headers)
+    repeated = client.post('/api/v1/cardmarket/escalations', json={'url': ENGLISH}, headers={'x-bindergem-price-permit': 'p' * 43})
     assert repeated.json()['id'] == first.json()['id']
     job = claim_proxy_job(catalog)
     worker = ScraperWorker(settings)
