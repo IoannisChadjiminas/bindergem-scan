@@ -21,7 +21,8 @@ from app.schemas import Coverage, OcrEvidence, ScanResponse, ScanStatus
     (False, 'error', 'failed'), (True, 'error', 'failed'),
 ])
 @pytest.mark.parametrize('global_enforced', [True, False])
-def test_scan_permit_is_claimed_once_and_outcome_settled(monkeypatch, tmp_path, stream, status, expected_outcome, global_enforced):
+@pytest.mark.parametrize('header_brand', ['bindergem', 'pokesingle'])
+def test_scan_permit_is_claimed_once_and_outcome_settled(monkeypatch, tmp_path, stream, status, expected_outcome, global_enforced, header_brand):
     from app.routes import scans
     session, attempt = str(uuid.uuid4()), str(uuid.uuid4())
     settings = Settings(_env_file=None, data_dir=tmp_path, product_api_scan_gate_ready=True)
@@ -79,7 +80,7 @@ def test_scan_permit_is_claimed_once_and_outcome_settled(monkeypatch, tmp_path, 
         app.state.loop = asyncio.get_running_loop()
         return await call_next(_request)
 
-    headers = {'x-pokesingle-scan-attempt': attempt, 'x-pokesingle-scan-permit': 'p' * 43}
+    headers = {f'x-{header_brand}-scan-attempt': attempt, f'x-{header_brand}-scan-permit': 'p' * 43}
     image = {'image': ('card.jpg', b'jpeg', 'image/jpeg')}
     with TestClient(app) as client, executor:
         if global_enforced:

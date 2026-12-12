@@ -1,7 +1,7 @@
 """Pro live-check permits: one claimed permit per live marketplace read.
 
 When `product_api_live_gate_ready` is on, a live read needs the header
-`x-pokesingle-live-permit`, claimed once at the product API for its kind.
+`x-bindergem-live-permit` (the pre-rename `x-pokesingle-live-permit` is still accepted), claimed once at the product API for its kind.
 The permit is a secret: it is never logged or stored here.
 """
 from __future__ import annotations
@@ -11,7 +11,8 @@ from fastapi import HTTPException, Request
 from app.config import get_settings
 from app.subscription_client import PermitRefused, SubscriptionClient, SubscriptionUnavailable
 
-HEADER = 'x-pokesingle-live-permit'
+HEADER = 'x-bindergem-live-permit'
+LEGACY_HEADER = 'x-pokesingle-live-permit'
 KINDS = frozenset({'ebay', 'cardtrader', 'cardmarket'})
 
 
@@ -21,7 +22,7 @@ def require_live_permit(request: Request, kind: str) -> None:
     settings = get_settings()
     if not settings.product_api_live_gate_ready:
         return
-    permit = request.headers.get(HEADER, '')
+    permit = request.headers.get(HEADER) or request.headers.get(LEGACY_HEADER, '')
     if not 40 <= len(permit) <= 100:
         raise HTTPException(status_code=403, detail='subscription_required')
     try:

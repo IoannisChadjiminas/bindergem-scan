@@ -741,7 +741,7 @@ def escalate_price(payload: EscalationRequest, request: Request) -> JobResponse:
     catalog = request.app.state.dbs.catalog
     paid_request_id = None
     if settings.product_api_paid_gate_ready:
-        permit = request.headers.get('x-pokesingle-price-permit', '')
+        permit = request.headers.get('x-bindergem-price-permit') or request.headers.get('x-pokesingle-price-permit', '')
         if not 40 <= len(permit) <= 100:
             raise HTTPException(status_code=403, detail='Paid refresh permit required')
         try:

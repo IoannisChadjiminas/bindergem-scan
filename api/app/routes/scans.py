@@ -103,8 +103,8 @@ async def create_scan(
             quota_required = await asyncio.to_thread(quota_client.scan_quota_enforced)
         except SubscriptionUnavailable as exc:
             raise HTTPException(status_code=503, detail='Scan allowance temporarily unavailable') from exc
-    attempt_id = request.headers.get('x-pokesingle-scan-attempt', '')
-    permit_secret = request.headers.get('x-pokesingle-scan-permit', '')
+    attempt_id = request.headers.get('x-bindergem-scan-attempt') or request.headers.get('x-pokesingle-scan-attempt', '')
+    permit_secret = request.headers.get('x-bindergem-scan-permit') or request.headers.get('x-pokesingle-scan-permit', '')
     # A presented permit means the product API enforces this account even when quotas are off for everyone.
     if quota_client is not None and not quota_required and attempt_id and 40 <= len(permit_secret) <= 100:
         quota_required = True

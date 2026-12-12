@@ -231,3 +231,20 @@ def test_claim_live_fails_closed_when_unreachable():
 
     with pytest.raises(SubscriptionUnavailable):
         _client(handler).claim_live(PERMIT, 'ebay')
+
+
+def test_live_permit_accepted_under_the_bindergem_header(monkeypatch):
+    from types import SimpleNamespace
+    from app import live_permit
+    seen = {}
+
+    class Product:
+        def claim_live(self, permit, kind):
+            seen['claim'] = (permit, kind)
+
+    monkeypatch.setattr(live_permit, 'get_settings', lambda: SimpleNamespace(product_api_live_gate_ready=True))
+    monkeypatch.setattr(live_permit, 'SubscriptionClient', lambda _s: Product())
+    for name in ('x-bindergem-live-permit', 'x-pokesingle-live-permit'):
+        seen.clear()
+        live_permit.require_live_permit(SimpleNamespace(headers={name: 'p' * 43}), 'ebay')
+        assert seen['claim'] == ('p' * 43, 'ebay')
