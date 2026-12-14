@@ -3,7 +3,7 @@
 Reads the public catalogue API and TCGdex (both read-only):
 
     python3 api/scripts/species_audit.py dex-ids
-    python3 api/scripts/species_audit.py fetch --base https://staging-scan.pokesingle.com/api/v1/ --cache DIR
+    python3 api/scripts/species_audit.py fetch --base https://staging-scan.bindergem.com/api/v1/ --cache DIR
     python3 api/scripts/species_audit.py report --cache DIR --out DIR
 
 `dex-ids` rewrites api/app/species_tcgdex.csv, the snapshot of TCGdex's own
@@ -178,7 +178,7 @@ def main(argv: list[str]) -> int:
     d.add_argument("--out", type=Path, default=species.TCGDEX)
     d.add_argument("--workers", type=int, default=4)
     f = sub.add_parser("fetch")
-    f.add_argument("--base", default="https://staging-scan.pokesingle.com/api/v1/")
+    f.add_argument("--base", default="https://staging-scan.bindergem.com/api/v1/")
     f.add_argument("--cache", type=Path, required=True)
     f.add_argument("--workers", type=int, default=4)
     r = sub.add_parser("report")
