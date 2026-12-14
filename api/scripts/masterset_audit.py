@@ -3,7 +3,7 @@
 Reads the public catalogue API (read-only) and reports, for every set, how
 many slots each masterset level would have and which data is missing:
 
-    python3 -I api/scripts/masterset_audit.py fetch --base https://staging-scan.pokesingle.com/api/v1/ --cache DIR
+    python3 -I api/scripts/masterset_audit.py fetch --base https://staging-scan.bindergem.com/api/v1/ --cache DIR
     python3 -I api/scripts/masterset_audit.py report --cache DIR --out DIR
 
 Levels (see the app's docs/masterset-plan.md):
