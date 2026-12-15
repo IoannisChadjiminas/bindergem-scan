@@ -1,6 +1,6 @@
 # Handover: faster scans on both phones, and the road to production (2026-10-28)
 
-For the next agent. Repos: **scanapp** (server, `/Users/ioannischadjiminas/WebstormProjects/scanapp`, GitHub IoannisChadjiminas/scanapp) and **PokeSingle** (Flutter app, `/Users/ioannischadjiminas/StudioProjects/PokeSingle`, GitHub IoannisChadjiminas/pokesingle). Test phones: Galaxy A55 (adb `RZCX702S3EW`) and iPhone 15 (UDID `00008120-00140DE22139A01E`). Staging: `ssh auctaro-staging`, container `scanapp-scanapp-z1mwj4-api-1`, public `https://staging-scan.pokesingle.com`.
+For the next agent. Repos: **scanapp** (server, `/Users/ioannischadjiminas/WebstormProjects/scanapp`, GitHub IoannisChadjiminas/scanapp) and **PokeSingle** (Flutter app, `/Users/ioannischadjiminas/StudioProjects/PokeSingle`, GitHub IoannisChadjiminas/pokesingle). Test phones: Galaxy A55 (adb `RZCX702S3EW`) and iPhone 15 (UDID `00008120-00140DE22139A01E`). Staging: `ssh auctaro-staging`, container `scanapp-scanapp-z1mwj4-api-1`, public `https://staging-scan.bindergem.com`.
 
 ## Owner's rules (keep)
 

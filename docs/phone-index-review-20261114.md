@@ -14,7 +14,7 @@ the model and the vectors are unchanged.
 | Phone index now | `28eaa9f4b1513b280c7806e03e84a5169598db103f01952b5767871c1e94cfc9` |
 | Rollback record | `/etc/scanapp-staging/catalogue-rollback/phone-index-totals-20261114/ACTIVE.before` |
 | Published | `/data/phone-index/<version>/`, then `ACTIVE.next` renamed to `ACTIVE` |
-| Check after publish | manifest 200 inside the container and from `staging-scan.pokesingle.com`; meta file downloads with the manifest's sha256; ranged request on the vectors 206 |
+| Check after publish | manifest 200 inside the container and from `staging-scan.bindergem.com`; meta file downloads with the manifest's sha256; ranged request on the vectors 206 |
 
 Same rows, same order, same ids file (`adfbf50c…`) and same float16 vectors (`c7132a63…`) as `dbce63d9`; only
 `card_index.meta.tsv` (and so the version file) differs. Built with this branch's `export_index.py` from the

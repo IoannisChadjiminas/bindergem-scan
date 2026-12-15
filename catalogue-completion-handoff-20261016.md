@@ -11,7 +11,7 @@ This replaces the 2026-10-15 handoff (no longer in the repo root; its plan and t
 
 **Start here:**
 
-1. Confirm what staging serves: `curl -s https://scan.pokesingle.com/api/v1/health` should show `PS-CATALOGUE-EN-JA-ID-20261018` and `ready: true`. If it shows something else, read the end of `events.jsonl` first.
+1. Confirm what staging serves: `curl -s https://staging-scan.bindergem.com/api/v1/health` should show `PS-CATALOGUE-EN-JA-ID-20261018` and `ready: true`. If it shows something else, read the end of `events.jsonl` first.
 2. Read sections 3 (rules), 4.8 (gates) and 4.9 (variants).
 3. Create a 3-hour read/write PlanetScale role (section 8) and run the "Useful queries" gap count to confirm the numbers in section 2.
 4. Pick the next item from section 5. The 16 sets are on staging, and 1,586 of those cards now have a Cardmarket link. English view titles are on the same catalogue. `ja:S5R-006`, `ja:S3a-030` and `ja:CP6-011` have images and features and no scan vectors. Investigate those three later.
@@ -203,7 +203,7 @@ SELECT count(*) AS cards,
 FROM pokesingle_completion_20261016_jafix.cards WHERE language = 'ja';
 ```
 
-What staging serves right now: `curl -s https://scan.pokesingle.com/api/v1/health` shows `catalogue_import_id`, `ready` and indexed counts per language.
+What staging serves right now: `curl -s https://staging-scan.bindergem.com/api/v1/health` shows `catalogue_import_id`, `ready` and indexed counts per language.
 
 ### 4.1 Read TCG Collector set pages (owner's Chrome)
 
@@ -267,7 +267,7 @@ Tar the new files with `tar --no-xattrs`. `scp` the tar and its `sha256.txt` to 
    - archive the current `/etc/scanapp-staging/catalogue-release.env` to a new rollback folder;
    - `install` the new file;
    - in `/etc/dokploy/compose/scanapp-scanapp-z1mwj4/code`, run `docker compose -p scanapp-scanapp-z1mwj4 -f compose.dokploy.yaml up -d --no-deps api`.
-3. Wait for `https://scan.pokesingle.com/api/v1/health` to show `ready: true` and the new import ID.
+3. Wait for `https://staging-scan.bindergem.com/api/v1/health` to show `ready: true` and the new import ID.
 4. Run the panels with `local-first-validation-20261014/staging-directed-panel-20261014/run_staging_panel.py` (venv `data/catalogue-completion/local-review-venv`):
 
    | Panel | File |
@@ -396,5 +396,5 @@ A cloud session started from the repo has none of these. Only database-side task
 |---|---|
 | PlanetScale | org `pokesingle`, database `pokesingle-db`, branch `main`. `pscale role create pokesingle-db main <name> --inherited-roles pg_read_all_data,pg_write_all_data --ttl 3h --org pokesingle -f json > role.json` (admin: `--inherited-roles postgres --ttl 1h`). Connect on port 6432, `sslmode=verify-full`, `prepare_threshold=None`. |
 | Staging host | `ssh auctaro-staging` (sudo). Compose: `/etc/dokploy/compose/scanapp-scanapp-z1mwj4/code/compose.dokploy.yaml`. Data volume: `/var/lib/docker/volumes/scanapp-scanapp-z1mwj4_scanapp-data/_data`. |
-| Staging API | `https://scan.pokesingle.com/api/v1/health`, `/api/v1/cards/{id}`, `/api/v1/cards/{id}/image` |
+| Staging API | `https://staging-scan.bindergem.com/api/v1/health`, `/api/v1/cards/{id}`, `/api/v1/cards/{id}/image` |
 | Browser | Owner's Chrome via the Claude in Chrome tools (TCG Collector, eBay, pokemon-card.com) |

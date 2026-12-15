@@ -64,7 +64,7 @@ no panel photo meets a changed title.
 | Now | `e19e142e80eac95b620efa1ad3adc67a2c9e9e78f33f830b229a004d410c9a62`, 48,934 rows |
 | Same as before | ids file and float16 vectors byte for byte; in `card_index.meta.tsv` only `alt_name` changed, on 126 rows (the other 2 fixed rows have no vector) |
 | Rollback record | `/etc/scanapp-staging/catalogue-rollback/phone-index-titles-20261115/ACTIVE.before` |
-| Check | manifest 200 inside the container and from `staging-scan.pokesingle.com`; meta, ids and version files download with the manifest's sha256; a ranged request on the vectors returns 206 and the whole file matches |
+| Check | manifest 200 inside the container and from `staging-scan.bindergem.com`; meta, ids and version files download with the manifest's sha256; a ranged request on the vectors returns 206 and the whole file matches |
 
 Built from a local snapshot export of TITLES1 (read-only role) with this branch's `export_index.py --families`.
 `export_exceptions.json` is unchanged apart from its note. Only the 3 held rows still carry `From N/A` in `alt_name`.

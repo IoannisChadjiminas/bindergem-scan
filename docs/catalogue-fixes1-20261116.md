@@ -86,7 +86,7 @@ The other 15 changed answers: 13 lost a deleted duplicate from their alternative
 | Before | `e19e142e80eac95b620efa1ad3adc67a2c9e9e78f33f830b229a004d410c9a62` (LINKS4) |
 | Now | `c7bdbcae8bb22f6f2683fa10db1deeb498577d8a750296f0c6e1797631f4768f`, 48,870 rows |
 | Rollback record | `/etc/scanapp-staging/catalogue-rollback/phone-index-fixes1-20261116/ACTIVE.before` |
-| Check | manifest 200 inside the container and from `staging-scan.pokesingle.com`; the downloaded ids file matches; a ranged request on the vectors returns 206 |
+| Check | manifest 200 inside the container and from `staging-scan.bindergem.com`; the downloaded ids file matches; a ranged request on the vectors returns 206 |
 
 Built from a local snapshot export of FIXES1R (read-only role) with `export_index.py --families`.
 `export_exceptions.json`: the 123 deleted duplicate ids leave the `latin_name_ja` list and the 59 rows that

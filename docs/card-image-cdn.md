@@ -53,7 +53,7 @@ for user captures and is not involved.
 
 1. R2 → Create bucket, e.g. `pokesingle-card-art`, location hint EU.
 2. Bucket → Settings → Custom Domains → connect a zone hostname such as
-   `img.pokesingle.com`. A custom domain is what puts Cloudflare's cache in
+   `img.bindergem.com`. A custom domain is what puts Cloudflare's cache in
    front of the bucket; the `r2.dev` development URL is rate limited and uncached.
    Objects carry their own `Cache-Control`, so no Cache Rule is required.
 3. R2 → Manage API tokens → create a token with **Object Read & Write** scoped
@@ -72,7 +72,7 @@ compose files pass them through):
 | `CARD_IMAGE_R2_ACCESS_KEY_ID` | mirror job | bucket-scoped token |
 | `CARD_IMAGE_R2_SECRET_ACCESS_KEY` | mirror job | bucket-scoped token |
 | `CARD_IMAGE_R2_BUCKET` | mirror job | bucket name |
-| `CARD_IMAGE_CDN_BASE_URL` | API | `https://img.pokesingle.com`; empty keeps TCGdex URLs |
+| `CARD_IMAGE_CDN_BASE_URL` | API | `https://img.bindergem.com`; empty keeps TCGdex URLs |
 
 Set the base URL only once a bucket has been mirrored for that environment.
 Staging and production share one bucket, `pokesingle-card-art` (owner's decision,

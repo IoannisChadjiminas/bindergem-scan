@@ -4,7 +4,7 @@
 **From:** engineering (current experiment: Scanapp)  
 **Brand:** PokeSingle  
 **Line:** Scan. Collect. Sell.  
-**Domain:** pokesingle.com (primary). CardExact.com is a spare only, not the product name.
+**Domain:** bindergem.com (primary). CardExact.com is a spare only, not the product name.
 
 This is the brief for designing and architecting the real product. The repo today is a working **recognition experiment**, not the product UI.
 

@@ -27,7 +27,7 @@ def main():
         for case, root in cases:
             start = time.perf_counter(); events = []
             with (root/case['photo_file']).open('rb') as photo, client.stream('POST',
-                'https://scan.pokesingle.com/api/v1/scans',
+                'https://staging-scan.bindergem.com/api/v1/scans',
                 data={'stream_results':'true', 'language':'auto'},
                 files={'image':(case['photo_file'], photo, 'image/jpeg')}) as response:
                 response.raise_for_status()

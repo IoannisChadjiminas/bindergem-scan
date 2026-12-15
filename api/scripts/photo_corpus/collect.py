@@ -30,7 +30,7 @@ MANIFEST_FIELDS = (
     "photo", "bucket", "source_site", "page_url", "title", "photo_index",
     "width", "height", "long_edge",
 )
-USER_AGENT = "PokeSingle internal photo-corpus research (hello@pokesingle.com)"
+USER_AGENT = "PokeSingle internal photo-corpus research (hello@bindergem.com)"
 PACE_SECONDS = 3.5
 MIN_LONG_EDGE = 1000
 
