@@ -49,7 +49,7 @@ Then read back on the primary and expect:
 
 1. Archive `/etc/scanapp-staging/catalogue-release.env` to `/etc/scanapp-staging/catalogue-rollback/en109-source51-20261014/`.
 2. Point the release file at the CMSETFIX candidate import (values in `CHANGE-SET.md`) and recreate only the API.
-3. Read `https://scan.pokesingle.com/api/v1/health` and confirm `ready=true` and the new `catalogue_import_id`.
+3. Read `https://staging-scan.bindergem.com/api/v1/health` and confirm `ready=true` and the new `catalogue_import_id`.
 4. Scan the 28 photos in `scan-list.json` with `api/scripts/run_scan_stream_panel.py`. They are the affected cards with real photos (latia-8, latia-9 and one more), 5 Latios-deck lookalikes, 10 trainer-kit siblings and the 10 regression photos.
 5. On any miss, restore the archived release file, recreate the API, and confirm the old import ID by health read.
 

@@ -296,18 +296,11 @@ services:
     networks:
       - default
       - dokploy-network
+    # Hostnames come from Dokploy's Domains tab (staging: staging-scan.bindergem.com), which adds its own routers
+    # with Let's Encrypt certificates. Do not add routers here: one for the same host would compete with them.
     labels:
       - traefik.enable=true
       - traefik.docker.network=dokploy-network
-      - traefik.http.routers.scanapp.rule=Host(`scan.pokesingle.com`)
-      - traefik.http.routers.scanapp.entrypoints=web
-      - traefik.http.routers.scanapp.service=scanapp
-      - traefik.http.services.scanapp.loadbalancer.server.port=80
-      - traefik.http.services.scanapp.loadbalancer.responseforwarding.flushinterval=1ms
-      - traefik.http.routers.scanapp-secure.rule=Host(`scan.pokesingle.com`)
-      - traefik.http.routers.scanapp-secure.entrypoints=websecure
-      - traefik.http.routers.scanapp-secure.tls=true
-      - traefik.http.routers.scanapp-secure.service=scanapp
 
 volumes:
   scanapp-data:

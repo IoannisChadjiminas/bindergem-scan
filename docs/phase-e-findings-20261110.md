@@ -172,7 +172,7 @@ with a 3 GB limit.
 3. Create a read-only production catalogue role and put it in
    `/etc/scanapp-production/planetscale.env`. Set `PORTFOLIO_DATABASE_URL` and
    `SCANAPP_SERVICE_TOKEN` (`docs/production-single-server.md`).
-4. DNS/HTTPS for `scan-prod.pokesingle.com`.
+4. DNS/HTTPS for `scan-prod.bindergem.com`.
 
 Once those exist, the remaining steps are mechanical and can be scripted:
 

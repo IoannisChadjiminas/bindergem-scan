@@ -75,7 +75,7 @@ No panel label refers to a deleted or changed row.
 | Now | `d40042cbb35dc7f8a8a021ffa67b7bf2af6875ffa499769d52ea6780ebf121f1`, 48,934 rows |
 | Row kinds | 46,672 ordinary, 2,260 `language` (`zh-tw`), 2 `reference`, 0 `digital`, 0 `duplicate` |
 | Rollback record | `/etc/scanapp-staging/catalogue-rollback/phone-index-cleanup-20261114/ACTIVE.before` |
-| Check | manifest 200 inside the container and from `staging-scan.pokesingle.com`; the downloaded meta and ids files match the manifest's sha256; a ranged request on the vectors returns 206 |
+| Check | manifest 200 inside the container and from `staging-scan.bindergem.com`; the downloaded meta and ids files match the manifest's sha256; a ranged request on the vectors returns 206 |
 
 How it was built:
 1. A snapshot export of the release, run locally with a read-only role (`export_cloud_snapshot.py`).

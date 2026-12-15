@@ -184,7 +184,7 @@ Right → wrong: 0. Right no longer offered: 0. Cells lower: none. All eleven la
 | Same as before | ids file and float16 vectors byte for byte; only `card_index.meta.tsv` and the version file differ |
 | Meta | 2,509 rows have their Japanese `name` (no other of the first eight columns changed); `alt_name` filled on 15,968 rows; `printing_family` on 1,740 rows |
 | Rollback record | `/etc/scanapp-staging/catalogue-rollback/phone-index-names-links-20261115/ACTIVE.before` |
-| Check | manifest 200 inside the container and from `staging-scan.pokesingle.com`; the meta, ids and version files download with the manifest's sha256; a ranged request on the vectors returns 206 and the whole file matches |
+| Check | manifest 200 inside the container and from `staging-scan.bindergem.com`; the meta, ids and version files download with the manifest's sha256; a ranged request on the vectors returns 206 and the whole file matches |
 
 Built from a local snapshot export of LINKS3 (read-only role) with this branch's `export_index.py --families`. Its ids
 and vectors files are byte-identical to the CLEANUP1 export. `export_exceptions.json` only shrank: Latin-only Japanese

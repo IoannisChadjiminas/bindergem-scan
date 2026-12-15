@@ -31,7 +31,7 @@ Goal: every Japanese card in the TCG Collector checklist is in the staging catal
 
 ### 1. Baseline (half a day)
 
-- Confirm which schema staging serves. `scan.pokesingle.com` did not resolve on 2026-11-06; check DNS and `/api/v1/health` first. If staging is not on `neo2057`, re-run the audit against the served schema.
+- Confirm which schema staging serves: check `https://staging-scan.bindergem.com/api/v1/health` first. If staging is not on `neo2057`, re-run the audit against the served schema.
 - Merge or rebase `codex/ja-set-recovery-local-scraper` onto `staging` so the recovery code lives with the catalogue tools.
 - Build one ledger, `recovery-ledger.jsonl`, with one line per checklist row: group, printed number, names, chosen image, image source and size, Cardmarket candidates, status, reason. Every later step updates this file only. Fill the empty `printing-inventory.jsonl`, `existing-matches.jsonl` and `new-or-incomplete-printings.jsonl` from it.
 
