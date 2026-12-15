@@ -75,6 +75,12 @@ compose files pass them through):
 | `CARD_IMAGE_CDN_BASE_URL` | API | `https://img.bindergem.com`; empty keeps TCGdex URLs |
 
 Set the base URL only once a bucket has been mirrored for that environment.
+
+Status, 15 December 2026: the staging bucket is served at the older custom domain
+(`img.pokesingle.com` in staging's `CARD_IMAGE_CDN_BASE_URL`); `img.bindergem.com`
+returns 403 because it is not yet connected to the bucket. Connect `img.bindergem.com`
+as a second custom domain (step 2), check that a mirrored object such as
+`/en/base/base1/1/high.webp` returns 200 there, then change the variable and redeploy.
 Staging and production share one bucket, `pokesingle-card-art` (owner's decision,
 2026-11-18). The job only adds objects and never deletes, and object names depend
 only on the card and its stored copy, so both environments write the same files.
