@@ -229,6 +229,8 @@ class TcgplayerPrices(BaseModel):
     # The matched product's TCGplayer page; None without a priced product.
     url: str | None = None
     observed_at: str | None = None
+    # No sales and every listing asks the same price (app/tcgplayer.py).
+    one_price: bool = False
 
 
 @router.get("/tcgplayer/prices", response_model=TcgplayerPrices)

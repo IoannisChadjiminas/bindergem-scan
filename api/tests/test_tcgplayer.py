@@ -19,7 +19,10 @@ def _store(tmp_path, calls):
             {"productId": 42346, "subTypeName": "1st Edition", "marketPrice": 60.0,
              "lowPrice": 45.0, "midPrice": 70.0},
             {"productId": 9, "subTypeName": "Normal", "marketPrice": None, "lowPrice": 0.1,
-             "midPrice": 0.2},
+             "midPrice": 0.2, "highPrice": 0.5},
+            # No sales, one asking price.
+            {"productId": 10, "subTypeName": "1st Edition Holofoil", "marketPrice": None,
+             "lowPrice": 100000.0, "midPrice": 100000.0, "highPrice": 100000.0},
         ]})
 
     client = httpx.Client(base_url="https://tcg.test", transport=httpx.MockTransport(handle))
@@ -43,7 +46,7 @@ def test_a_low_price_stands_alone_where_nothing_sold():
 def test_prices_are_imported_once_a_day_and_sent_in_dollars(tmp_path):
     calls: list[str] = []
     store = _store(tmp_path, calls)
-    assert store.import_prices(pause_s=0) == 3
+    assert store.import_prices(pause_s=0) == 4
     seen = len(calls)
 
     body = store.prices(42346)
@@ -57,14 +60,18 @@ def test_prices_are_imported_once_a_day_and_sent_in_dollars(tmp_path):
         # Opened on the printing priced.
         "url": "https://www.tcgplayer.com/product/42346?Printing=Unlimited",
         "observed_at": "2026-11-20T20:06:21Z",
+        "one_price": False,
     }
     first = store.prices(42346, first_edition=True)
     assert first["prices"][0]["amount"] == 60.0
     assert first["url"] == "https://www.tcgplayer.com/product/42346?Printing=1st+Edition"
     for missing in (store.prices(42346, reverse=True), store.prices(None)):
-        assert missing == {"enabled": True, "prices": [], "url": None, "observed_at": None}
+        assert missing == {"enabled": True, "prices": [], "url": None, "observed_at": None, "one_price": False}
     # Listings but no sales: the low price, no market price.
     assert [row["label"] for row in store.prices(9)["prices"]] == ["Low", "Mid"]
+    assert store.prices(9)["one_price"] is False
+    # Every listing at one price, nothing sold: flagged.
+    assert store.prices(10, first_edition=True)["one_price"] is True
     # Fresh prices: nothing is fetched again.
     assert len(calls) == seen
     store.close()
