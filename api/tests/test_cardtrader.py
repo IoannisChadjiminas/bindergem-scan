@@ -70,6 +70,9 @@ def test_reverse_holo_and_first_edition_are_matched():
     assert [row["amount"] for row in first] == [9.0]
     unlimited = offers_from_products(products, language="en", first_edition=False)
     assert [row["amount"] for row in unlimited] == [1.0]
+    # Either finish: a pattern's copies, which CardTrader marks reverse holo.
+    either = offers_from_products(products, language="en", reverse=None)
+    assert [row["amount"] for row in either] == [1.0, 3.0, 9.0]
 
 
 def _reader(tmp_path, calls):
@@ -577,14 +580,14 @@ def test_the_routes_find_a_card_cardtrader_lists_without_a_cardmarket_id(tmp_pat
     assert answer("tcgplayer", "ja:S3-001")["prices"][0] == {
         "label": "Market", "amount": 1.25, "currency": "USD", "source": "tcgplayer",
     }
-    assert answer("tcgplayer", "ja:S3-001")["url"] == "https://www.tcgplayer.com/product/555"
+    assert answer("tcgplayer", "ja:S3-001")["url"] == "https://www.tcgplayer.com/product/555?Printing=Normal"
     # No Cardmarket id and no name in Latin letters: not on CardTrader, but
     # TCGplayer's own set has the number, with a low price and no sales.
     assert answer("cardtrader", "ja:S3-055") == {
         "enabled": True, "matched": False, "count": 0, "prices": [], "url": None, "observed_at": None,
     }
     assert [p["label"] for p in answer("tcgplayer", "ja:S3-055")["prices"]] == ["Low", "Mid"]
-    assert answer("tcgplayer", "ja:S3-055")["url"] == "https://www.tcgplayer.com/product/777"
+    assert answer("tcgplayer", "ja:S3-055")["url"] == "https://www.tcgplayer.com/product/777?Printing=Normal"
     reader.close()
     store.close()
 

@@ -82,13 +82,15 @@ def offers_from_products(
     *,
     language: str,
     condition: str = "NM",
-    reverse: bool = False,
+    reverse: bool | None = False,
     first_edition: bool | None = None,
 ) -> list[dict[str, Any]]:
     """Listings of the wanted copy as the app's price rows, cheapest first.
 
     [language] is CardTrader's code. A copy counts in [condition] or better,
-    as on Cardmarket. Graded, signed and altered copies and sellers on
+    as on Cardmarket. [reverse] None takes either finish: a pattern (Poké
+    Ball, Master Ball) is a card of its own on CardTrader, whose copies are
+    marked reverse holo. Graded, signed and altered copies and sellers on
     holiday are left out.
     """
     floor = _RANK.get(condition, _RANK["NM"])
@@ -100,7 +102,7 @@ def offers_from_products(
             continue
         if props.get("pokemon_language") != language:
             continue
-        if bool(props.get("pokemon_reverse")) != reverse:
+        if reverse is not None and bool(props.get("pokemon_reverse")) != reverse:
             continue
         if first_edition is not None and bool(props.get("first_edition")) != first_edition:
             continue
@@ -473,7 +475,7 @@ class CardTrader:
         catalogue_language: str,
         *,
         condition: str = "NM",
-        reverse: bool = False,
+        reverse: bool | None = False,
         first_edition: bool | None = None,
         fallback: int | None = None,
     ) -> dict[str, Any]:

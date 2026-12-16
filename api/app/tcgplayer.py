@@ -16,6 +16,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
 
 import httpx
 
@@ -39,17 +40,26 @@ _FIRST = ("1st Edition", "1st Edition Holofoil")
 _REVERSE = ("Reverse Holofoil",)
 
 
-def pick_printing(
-    rows: dict[str, dict[str, Any]], *, reverse: bool, first_edition: bool | None
-) -> dict[str, Any] | None:
-    """The price row for the copy, or None when TCGplayer has no such printing."""
+def printing_name(
+    rows: dict[str, Any], *, reverse: bool, first_edition: bool | None
+) -> str | None:
+    """TCGplayer's name for the copy's printing ("Reverse Holofoil"), or None
+    when TCGplayer has no such printing."""
     if reverse:
         order = _REVERSE
     elif first_edition:
         order = _FIRST
     else:
         order = _PLAIN
-    return next((rows[name] for name in order if name in rows), None)
+    return next((name for name in order if name in rows), None)
+
+
+def pick_printing(
+    rows: dict[str, dict[str, Any]], *, reverse: bool, first_edition: bool | None
+) -> dict[str, Any] | None:
+    """The price row for the copy, or None when TCGplayer has no such printing."""
+    name = printing_name(rows, reverse=reverse, first_edition=first_edition)
+    return None if name is None else rows[name]
 
 
 def price_rows(row: dict[str, Any]) -> list[dict[str, Any]]:
@@ -321,15 +331,24 @@ class TcgplayerPrices:
                     (product_id,),
                 ).fetchall()
             rows = {r[0]: {"market": r[1], "low": r[2], "mid": r[3]} for r in stored}
-            chosen = pick_printing(rows, reverse=reverse, first_edition=first_edition)
-            found = price_rows(chosen) if chosen else []
+            printing = printing_name(rows, reverse=reverse, first_edition=first_edition)
+            found = price_rows(rows[printing]) if printing else []
         return {
             "enabled": True,
             "prices": found,
-            # The product's page, for a product with prices (a matched one).
-            "url": PRODUCT_PAGE.format(product_id=product_id) if found else None,
+            # The product's page, for a product with prices (a matched one),
+            # opened on the printing priced: TCGplayer reads `Printing` from
+            # the address (checked 16 December 2026), so a reverse holo does
+            # not open among the plain copies.
+            "url": product_page(product_id, printing) if found else None,
             "observed_at": _utc(self._meta("priced_at")) if found else None,
         }
+
+
+def product_page(product_id: int, printing: str | None = None) -> str:
+    """A product's page on TCGplayer, filtered to [printing] when given."""
+    page = PRODUCT_PAGE.format(product_id=product_id)
+    return f"{page}?{urlencode({'Printing': printing})}" if printing else page
 
 
 def _utc(stamp: str | None) -> str | None:
