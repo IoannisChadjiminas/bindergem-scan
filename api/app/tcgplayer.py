@@ -31,7 +31,7 @@ PRODUCT_PAGE = "https://www.tcgplayer.com/product/{product_id}"
 CATEGORIES = (3, 85)
 JAPAN = 85
 # Raised when the stored data gains something: an older store is imported again.
-STORE_VERSION = "2"
+STORE_VERSION = "3"
 USER_AGENT = "scanapp-prices/1.0"
 
 # Which printing's price a copy takes, most wanted first.
@@ -60,6 +60,13 @@ def pick_printing(
     """The price row for the copy, or None when TCGplayer has no such printing."""
     name = printing_name(rows, reverse=reverse, first_edition=first_edition)
     return None if name is None else rows[name]
+
+
+def one_price(row: dict[str, Any]) -> bool:
+    """Whether a printing has no market price and all its listings ask the
+    same price (lowest equals highest)."""
+    low, high = row.get("low"), row.get("high")
+    return row.get("market") is None and low is not None and low == high
 
 
 def price_rows(row: dict[str, Any]) -> list[dict[str, Any]]:
@@ -102,7 +109,7 @@ class TcgplayerPrices:
             CREATE TABLE IF NOT EXISTS prices (
                 product_id INTEGER NOT NULL,
                 printing TEXT NOT NULL,
-                market REAL, low REAL, mid REAL,
+                market REAL, low REAL, mid REAL, high REAL,
                 PRIMARY KEY (product_id, printing)
             );
             CREATE TABLE IF NOT EXISTS listed (
@@ -126,6 +133,12 @@ class TcgplayerPrices:
             ) WITHOUT ROWID;
             """
         )
+        # A store from before the high price was kept (version 3) gains its
+        # column; the version change imports it again.
+        columns = {row[1] for row in self._conn.execute("PRAGMA table_info(prices)")}
+        if "high" not in columns:
+            self._conn.execute("ALTER TABLE prices ADD COLUMN high REAL")
+            self._conn.commit()
         self._importing = False
         # (catalogue language, set id) -> its groups here, until the next import.
         self.set_groups: dict[tuple[str, str], set[int]] = {}
@@ -206,6 +219,7 @@ class TcgplayerPrices:
                         item.get("marketPrice"),
                         item.get("lowPrice"),
                         item.get("midPrice"),
+                        item.get("highPrice"),
                     ))
                 time.sleep(pause_s)
         if not rows:
@@ -217,7 +231,7 @@ class TcgplayerPrices:
                     "INSERT OR REPLACE INTO listed VALUES (?, ?, ?, ?, ?, ?)", cards
                 )
                 self._conn.execute("DELETE FROM prices")
-                self._conn.executemany("INSERT OR REPLACE INTO prices VALUES (?, ?, ?, ?, ?)", rows)
+                self._conn.executemany("INSERT OR REPLACE INTO prices VALUES (?, ?, ?, ?, ?, ?)", rows)
                 self._conn.executemany(
                     "INSERT OR REPLACE INTO meta VALUES (?, ?)",
                     [
@@ -327,15 +341,19 @@ class TcgplayerPrices:
         if product_id is not None:
             with self._lock:
                 stored = self._conn.execute(
-                    "SELECT printing, market, low, mid FROM prices WHERE product_id = ?",
+                    "SELECT printing, market, low, mid, high FROM prices WHERE product_id = ?",
                     (product_id,),
                 ).fetchall()
-            rows = {r[0]: {"market": r[1], "low": r[2], "mid": r[3]} for r in stored}
+            rows = {r[0]: {"market": r[1], "low": r[2], "mid": r[3], "high": r[4]} for r in stored}
             printing = printing_name(rows, reverse=reverse, first_edition=first_edition)
             found = price_rows(rows[printing]) if printing else []
         return {
             "enabled": True,
             "prices": found,
+            # No sales and every listing at one price: often a single
+            # seller's asking price (a $100,000 1st edition Charizard, 16
+            # December 2026), though several sellers may ask the same.
+            "one_price": bool(found) and one_price(rows[printing]),
             # The product's page, for a product with prices (a matched one),
             # opened on the printing priced: TCGplayer reads `Printing` from
             # the address (checked 16 December 2026), so a reverse holo does

@@ -263,7 +263,7 @@ def test_a_picked_listing_is_priced_as_its_own_product(tmp_path):
         transport=httpx.MockTransport(lambda request: httpx.Response(500)),
     ))
     store._conn.executemany(
-        "INSERT INTO prices VALUES (?, 'Normal', ?, ?, ?)",
+        "INSERT INTO prices (product_id, printing, market, low, mid) VALUES (?, 'Normal', ?, ?, ?)",
         [(42346, 4.5, 2.0, 5.0), (42999, 60.0, 45.0, 70.0)],
     )
     store._conn.executemany(
@@ -558,7 +558,7 @@ def test_the_routes_find_a_card_cardtrader_lists_without_a_cardmarket_id(tmp_pat
         [("1", "paras", 555), ("55", "somecard", 777)],
     )
     store._conn.executemany(
-        "INSERT INTO prices VALUES (?, 'Normal', ?, ?, ?)",
+        "INSERT INTO prices (product_id, printing, market, low, mid) VALUES (?, 'Normal', ?, ?, ?)",
         [(555, 1.25, 0.9, 1.3), (777, None, 0.4, 0.6)],
     )
     store._conn.executemany(
