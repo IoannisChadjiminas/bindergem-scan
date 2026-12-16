@@ -68,6 +68,21 @@ def _product(request: Request, card_id: str, url: str | None):
     return row, product_id_for_url(catalog, picked)
 
 
+def _is_pattern(request: Request, card_id: str, product: int | None) -> bool:
+    """Whether [product] is one of the card's pattern or stamped versions
+    (Poké Ball, Master Ball, a stamp), a product of its own on Cardmarket."""
+    if product is None:
+        return False
+    try:
+        found = request.app.state.dbs.catalog.execute(
+            "SELECT 1 FROM cardmarket_pattern_products WHERE product_id = ? AND card_id = ?",
+            (product, card_id),
+        ).fetchone()
+    except sqlite3.OperationalError:
+        return False
+    return found is not None
+
+
 def _set_cards(request: Request, row) -> tuple[list[int], list[str]]:
     """The Cardmarket ids and addresses of every card in the card's set."""
     rows = request.app.state.dbs.catalog.execute(
@@ -186,12 +201,16 @@ def get_prices(
         found = _on_cardtrader(request, reader, row) if main else None
         if product is None and found is None:
             return CardTraderPrices(enabled=True)
+        # CardTrader marks a pattern's copies reverse holo (17 Poké Ball
+        # Umbreons were hidden as "not reverse", 16 December 2026): a pattern
+        # is its own card there, so either finish is the pattern.
+        finish = None if _is_pattern(request, card_id, product) else reverse
         return CardTraderPrices.model_validate(
             reader.prices(
                 product if product is not None else 0,
                 str(row["language"] or "en"),
                 condition=condition,
-                reverse=reverse,
+                reverse=finish,
                 first_edition=first_edition,
                 fallback=None if found is None else found[0],
             )
