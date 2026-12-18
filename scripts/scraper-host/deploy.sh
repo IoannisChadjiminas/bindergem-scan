@@ -9,7 +9,7 @@ cd "$(dirname "$0")/../.."
 SCRAPER_SSH="${SCRAPER_SSH:?set SCRAPER_SSH, for example root@scraper-1}"
 REMOTE_DIR="${REMOTE_DIR:-/opt/bindergem-scan-scraper}"
 API_SSH="${API_SSH-auctaro-staging}"
-API_CONTAINER="${API_CONTAINER:-bindergem-scan-api-1}"
+API_CONTAINER="${API_CONTAINER:-bindergem-scan-ee65fw-api-1}"
 COMPOSE="docker compose -f compose.scraper-host.yaml --env-file .env"
 LANES=(scraper-a scraper-b)
 

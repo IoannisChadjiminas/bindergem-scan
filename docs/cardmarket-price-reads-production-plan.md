@@ -6,7 +6,7 @@ Scope: the scraper service (`scraper/`), the bindergem-scan API (`api/app/`), an
 
 ## The case this prevents
 
-On 4 Oct 2026 the staging scraper `bindergem-scan-scraper-1` stopped serving pages and did not recover:
+On 4 Oct 2026 the staging scraper `bindergem-scan-ee65fw-scraper-1` stopped serving pages and did not recover:
 
 - One request opened a browser and never returned. Its Chrome and `uc_driver` processes were left `<defunct>`.
 - The request thread still held the only browser slot (`_slots`, `MAX_BROWSERS=1`). Every later `/scrape` waited 30 seconds for that slot and returned `503 Busy`.
@@ -27,7 +27,7 @@ A second problem started on 5 Oct 2026 at 19:39 UTC. The EN-007 catalogue activa
 | `SCRAPER_SESSION_HOURLY` / `SCRAPER_IP_HOURLY` | 1000 / 1000 | 10 / 20 |
 | `SCRAPER_URL_COOLDOWN_S` | 60 | 1800 |
 
-`activation.json` lists only the four catalogue variables as its `environment_delta`. Every catalogue activation must start from the Dokploy `.env` (`docker compose --env-file /etc/dokploy/compose/bindergem-scan/code/.env …`) and must compare the full container environment before and after.
+`activation.json` lists only the four catalogue variables as its `environment_delta`. Every catalogue activation must start from the Dokploy `.env` (`docker compose --env-file /etc/dokploy/compose/bindergem-scan-ee65fw/code/.env …`) and must compare the full container environment before and after.
 
 ## Where the current code can hang or waste
 

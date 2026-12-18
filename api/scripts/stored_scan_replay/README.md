@@ -5,7 +5,7 @@ replayed on all stored staging scans before it is merged: same scans, the
 switch off and then on, and every scan whose answer changes is checked by hand.
 
 1. Export (read-only on staging; the script is streamed, nothing is written):
-   `ssh auctaro-staging "docker exec -i bindergem-scan-api-1 python3 -" < api/scripts/stored_scan_replay/export_cases.py > <work>/cases.jsonl`
+   `ssh auctaro-staging "docker exec -i bindergem-scan-ee65fw-api-1 python3 -" < api/scripts/stored_scan_replay/export_cases.py > <work>/cases.jsonl`
    The file holds OCR text: keep `<work>` outside Git and delete it afterwards.
 2. For number rules that need set totals, use the catalogue and totals files of
    the last phone-index export (`api/scripts/on_phone_index/README.md`).

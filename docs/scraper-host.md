@@ -57,7 +57,7 @@ Set `SCRAPER_BIND_ADDR` to the scraper's private address from the option you pic
    `SCRAPER_API_KEY` and the `PROXY_*` values are the ones the staging scraper runs with. This prints secrets to your terminal:
 
    ```bash
-   ssh auctaro-staging "docker inspect bindergem-scan-scraper-1 --format '{{range .Config.Env}}{{println .}}{{end}}'" \
+   ssh auctaro-staging "docker inspect bindergem-scan-ee65fw-scraper-1 --format '{{range .Config.Env}}{{println .}}{{end}}'" \
      | grep -E '^(SCRAPER_API_KEY|PROXY_)'
    ```
 
@@ -72,7 +72,7 @@ Set `SCRAPER_BIND_ADDR` to the scraper's private address from the option you pic
 5. Optional smoke test of one real page. This costs one paid page:
 
    ```bash
-   ssh auctaro-staging "docker exec bindergem-scan-api-1 python -c \"
+   ssh auctaro-staging "docker exec bindergem-scan-ee65fw-api-1 python -c \"
    import os, httpx
    r = httpx.post('http://10.0.0.3:8001/scrape',
        json={'url': 'https://www.cardmarket.com/en/Pokemon/Products/Singles/151/Blastoise-ex-V1-MEW009', 'session_id': 'smoke-a'},

@@ -36,7 +36,7 @@ from app.recognition.ocr import OcrHit  # noqa: E402
 TRUTH = {'0c8772bf': 'en:30th-077', '903af2db': 'en:30th-077', '0b28268b': 'en:30th-077',
          '63a29eef': 'en:30th-077', '2e503903': 'en:30th-095', '8fd2e758': 'en:mep-078',
          '94a13d29': 'en:mep-078'}
-CONTAINER = 'bindergem-scan-api-1'
+CONTAINER = 'bindergem-scan-ee65fw-api-1'
 REMOTE = r'''
 import json, sys
 ids = IDS
