@@ -10,10 +10,10 @@ routes until their cutover has been verified.
 
 - BinderGem Scan: select `compose.dokploy.production.yaml` only. It has production host
   paths, its own Compose-scoped persistent volumes, and no hardcoded Traefik domain.
-  Add an HTTPS domain to service `web`, port `80`, in Dokploy. Suggested unused
-  hostname for the first rollout: `scan-prod.bindergem.com`.
+  Add an HTTPS domain to service `web`, port `80`, in Dokploy. Production hostname:
+  `scan.bindergem.com` (pointed at the production server on 18 December 2026).
 - bindergem-api: keep its own `compose.dokploy.production.yaml` service. Set
-  `SCAN_API_BASE_URL=https://scan-prod.bindergem.com/api/v1/`, including the final
+  `SCAN_API_BASE_URL=https://scan.bindergem.com/api/v1/`, including the final
   slash, after the new scanner route is healthy.
 - Set the same fresh `SCAN_SERVICE_TOKEN` in both services. This private token
   authenticates `POST /api/v1/internal/portfolio/products`; no mobile client gets it.
