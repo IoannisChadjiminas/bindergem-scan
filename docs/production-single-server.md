@@ -112,6 +112,49 @@ normal session/result metadata still uses the dedicated production volume. Revie
 and helper access remain separately configured. Protect and back up the operational
 volume; never expose its database/files through the web service.
 
+### Backing up the data volume (18 December 2026)
+
+The volume `bindergem-scan-data` is about 13 GB. Of that, 12 GB is
+`reference-images/` and `reference-features/`, which can be rebuilt from the
+catalogue and the R2 image mirror. `catalog.sqlite` is rebuilt from PlanetScale
+at startup.
+
+Do not back up this volume with Dokploy's volume backup. Dokploy writes a full
+tar of the volume to the server's own disk before uploading it, and the CX23 has
+about 15 GB free, so the backup could fill the disk. Its weekly schedule
+`scan-data-weekly` is kept but disabled.
+
+Instead, a host timer backs up only the files that are slow to replace:
+`models/`, `phone-index/`, `phone-prices/`, `artwork/` and a consistent copy of
+`results.sqlite`. That is about 310 MB.
+
+- Script: `/usr/local/sbin/bindergem-scan-small-backup` (installed from
+  `deploy/production-backup/` in this repo). Units:
+  `bindergem-scan-small-backup.{service,timer}`, Sundays 04:30 UTC.
+- Before starting, it refuses to run with under 2 GB free.
+- After uploading, it reads the copy back and checks its SHA-256.
+- It deletes copies older than 57 days, about eight weekly copies.
+- Destination: `bindergem-prod-backups/scan-small/`. It uses rclone crypt with
+  Dokploy's `BACKUP_ENCRYPTION_KEY` and the same settings Dokploy uses: file
+  names are not encrypted, and `.bin` is appended.
+- Credentials: the root-only env file
+  `/etc/dokploy/secrets/scan-small-backup/r2.env`, written from Infisical
+  (`bindergem-ops`). They are passed as `RCLONE_*` variables, never on a
+  command line. Rewrite this file whenever the R2 backup token or the backup
+  encryption key changes.
+- Restore (tested 18 December 2026; all 31 files matched the live volume):
+
+  ```sh
+  docker run --rm --env-file /etc/dokploy/secrets/scan-small-backup/r2.env \
+    -v "$PWD:/w" rclone/rclone copy :crypt:scan-small /w
+  tar -xzf scan-small-<date>.tar.gz -C <volume>/_data
+  ```
+
+  Ask for the name without `.bin`; rclone adds it. If the server is lost,
+  rebuild the env file from Infisical on the new host first.
+- Nothing alerts on a failed run. Check it with
+  `journalctl -u bindergem-scan-small-backup`.
+
 ## Deployment and verification order
 
 1. Record the current staging release, artifact manifest, volumes and backups.

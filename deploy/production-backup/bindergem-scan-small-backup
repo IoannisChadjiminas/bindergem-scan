@@ -1,0 +1,64 @@
+#!/bin/sh
+# Weekly backup of the scan service's slow-to-rebuild files (18 December 2026).
+#
+# The scan data volume is about 13 GB, 12 GB of it card images and features
+# that can be rebuilt; Dokploy's volume backup tars the whole volume on this
+# disk first, which could fill it, so it is off. This backs up only:
+#   models/ phone-index/ phone-prices/ artwork/ results.sqlite
+# (about 350 MB). catalog.sqlite is rebuilt from PlanetScale at startup.
+#
+# Encryption matches Dokploy's backups: rclone crypt with BACKUP_ENCRYPTION_KEY,
+# file names not encrypted, ".bin" added. Credentials come from a root-only env
+# file (never the command line). Restore:
+#   rclone copy :crypt:scan-small/<name>.tar.gz . (with the same env file)
+# Objects older than 57 days are pruned after each successful upload.
+set -eu
+
+VOLUME=/var/lib/docker/volumes/bindergem-scan-data/_data
+ENV_FILE=/etc/dokploy/secrets/scan-small-backup/r2.env
+RCLONE_IMAGE=rclone/rclone@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
+BUCKET=bindergem-prod-backups
+PREFIX=scan-small
+KEEP_DAYS=57d
+
+[ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
+[ -r "$ENV_FILE" ] || { echo "missing $ENV_FILE" >&2; exit 1; }
+
+# Refuse to run with under 2 GB free: production must keep its disk.
+free_kb=$(df -Pk /var/tmp | awk 'NR==2 {print $4}')
+[ "$free_kb" -ge 2097152 ] || { echo "under 2 GB free on /var/tmp; not backing up" >&2; exit 1; }
+
+work=$(mktemp -d /var/tmp/scan-small-backup.XXXXXX)
+trap 'rm -rf "$work"' EXIT INT TERM
+chmod 700 "$work"
+
+stamp=$(date -u +%Y-%m-%dT%H-%M-%SZ)
+name="scan-small-$stamp.tar.gz"
+
+# A consistent copy of the results database (it is in WAL mode).
+python3 -I - "$VOLUME/results.sqlite" "$work/results.sqlite" <<'PY'
+import sqlite3, sys
+src = sqlite3.connect(f"file:{sys.argv[1]}?mode=ro", uri=True)
+dst = sqlite3.connect(sys.argv[2])
+src.backup(dst)
+dst.close(); src.close()
+PY
+
+tar -czf "$work/$name" \
+  -C "$VOLUME" models phone-index phone-prices artwork \
+  -C "$work" results.sqlite
+size=$(stat -c %s "$work/$name")
+sum=$(sha256sum "$work/$name" | cut -d' ' -f1)
+
+rclone() {
+  docker run --rm --network host --env-file "$ENV_FILE" -v "$work:/w" "$RCLONE_IMAGE" "$@"
+}
+
+rclone copyto "/w/$name" ":crypt:$PREFIX/$name" --s3-no-check-bucket
+# Check the upload by reading it back through the decryption.
+remote_sum=$(rclone hashsum sha256 --download ":crypt:$PREFIX/$name" | cut -d' ' -f1)
+[ "$remote_sum" = "$sum" ] || { echo "uploaded copy does not match ($remote_sum != $sum)" >&2; exit 1; }
+
+rclone delete ":s3:$BUCKET/$PREFIX" --min-age "$KEEP_DAYS" --include "scan-small-*.tar.gz.bin"
+
+echo "backed up $name ($size bytes, sha256 $sum)"

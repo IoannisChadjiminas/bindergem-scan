@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly scan models and phone index backup
+
+[Timer]
+OnCalendar=Sun *-*-* 04:30:00 UTC
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
