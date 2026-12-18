@@ -157,18 +157,23 @@ def resolve(card: dict[str, Any]) -> list[int]:
 
 
 def apply(conn: sqlite3.Connection, schema: str = "main") -> int:
-    """Fill ``schema``'s ``cards.species``; returns the rows changed."""
+    """Fill ``schema``'s ``cards.species``; returns the rows changed.
+
+    Rows are updated by rowid, not by card id: at startup the PlanetScale
+    loader runs this on ``cloud.cards`` before that table has its id index,
+    and an update by id then scans every row for each change (about 33,000
+    changes over 62,000 cards took 10 minutes on a CX23, 18 December 2026)."""
     columns = {row[1] for row in conn.execute(f"PRAGMA {schema}.table_info(cards)")}
     if "species" not in columns:
         conn.execute(f"ALTER TABLE {schema}.cards ADD COLUMN species TEXT")
     wanted = ["id", "language", "category", "name", "view_title", "tcgdex_dex_ids"]
     kept = [c for c in wanted if c in columns]
     changes = []
-    for row in conn.execute(f"SELECT {','.join(kept)}, species FROM {schema}.cards").fetchall():
-        card = dict(zip([*kept, "species"], row))
+    for row in conn.execute(f"SELECT rowid, {','.join(kept)}, species FROM {schema}.cards").fetchall():
+        card = dict(zip([*kept, "species"], row[1:]))
         found = resolve(card)
         value = json.dumps(found) if found else None
         if value != card["species"]:
-            changes.append((value, card["id"]))
-    conn.executemany(f"UPDATE {schema}.cards SET species = ? WHERE id = ?", changes)
+            changes.append((value, row[0]))
+    conn.executemany(f"UPDATE {schema}.cards SET species = ? WHERE rowid = ?", changes)
     return len(changes)
