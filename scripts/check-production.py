@@ -4,10 +4,15 @@
 import argparse
 import io
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from dotenv import dotenv_values
 from dotenv.parser import parse_stream
+
+# PlanetScale names the database `postgres` inside every cluster and puts the branch ID
+# in each role's username, so the branch ID, not a database name, pins the target.
+# `pscale branch show bindergem-production main` prints it.
+PRODUCTION_BRANCH_ID = "eymnv69wyi8n"
 
 
 def main():
@@ -39,7 +44,8 @@ def main():
         parts = urlsplit(url)
         if not (parts.scheme in {"postgres", "postgresql"}
                 and (parts.hostname or "").endswith(".psdb.cloud")
-                and parts.path == "/pokesingle-product-prod"):
+                and unquote(parts.username or "").endswith("." + PRODUCTION_BRANCH_ID)
+                and parts.path in {"", "/postgres"}):
             failures.append("PORTFOLIO_DATABASE_URL needs the dedicated production ScanApp credential")
     except ValueError:
         failures.append("PORTFOLIO_DATABASE_URL is malformed")

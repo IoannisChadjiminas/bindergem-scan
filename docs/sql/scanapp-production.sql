@@ -1,4 +1,4 @@
--- Prepared for review; NOT applied. Scanner tables in pokesingle-product-prod only.
+-- Prepared for review; NOT applied. Scanner tables in bindergem-production only.
 -- Use a pre-existing dedicated user-defined runtime role without broad data roles.
 -- Connect with a private libpq service definition, not a URL in shell arguments.
 -- PGSERVICE=scanapp-production-admin psql -v ON_ERROR_STOP=1 -v scanapp_role=<name> -f docs/sql/scanapp-production.sql
@@ -10,7 +10,9 @@
 \endif
 BEGIN;
 DO $$ BEGIN
-  IF current_database() <> 'pokesingle-product-prod' THEN
+  -- Every PlanetScale database is named `postgres` inside; its branch ID (from
+  -- `pscale branch show bindergem-production main`) is in cluster_name.
+  IF position('-eymnv69wyi8n/' in current_setting('cluster_name') || '/') = 0 THEN
     RAISE EXCEPTION 'Wrong database for ScanApp production schema';
   END IF;
 END $$;

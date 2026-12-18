@@ -1,4 +1,4 @@
-"""User portfolios live in PlanetScale database pokesingle-product.
+"""User portfolios live in PlanetScale database bindergem-staging (bindergem-production in production).
 
 The catalogue database stays read-only. This connection is the writable one.
 Prices stay in the local snapshot table.

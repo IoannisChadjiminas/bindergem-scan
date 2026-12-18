@@ -1,4 +1,4 @@
--- PlanetScale Postgres, database pokesingle-product. Prepared, NOT applied.
+-- PlanetScale Postgres, database bindergem-staging. Prepared, NOT applied.
 --
 -- Adds the time each install last synced its holdings, so the nightly price
 -- job can skip installs that stopped syncing (DAILY_INSTALL_MAX_AGE_DAYS,

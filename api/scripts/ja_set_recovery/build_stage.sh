@@ -29,7 +29,7 @@ echo "$FEATJSON"
 SHA=$(echo "$FEATJSON" | $PY -I -c "import json,sys; print(json.loads(sys.stdin.read())['manifest_sha256'])")
 $PY $S/prepare_sql.py "$REL" "$ROLE" "$SHA" | grep -E "sql_sha"
 ADM=$(dirname "$ROLE")/admin.json
-( cd "$(dirname "$ROLE")" && umask 077 && pscale role create pokesingle-db main sbcards-admin-$NAME-$(date +%H%M) --inherited-roles postgres --ttl 1h --format json > admin.json 2> admin.err )
+( cd "$(dirname "$ROLE")" && umask 077 && pscale role create bindergem-catalogue main sbcards-admin-$NAME-$(date +%H%M) --inherited-roles postgres --ttl 1h --format json > admin.json 2> admin.err )
 sleep 20
 $PY $S/apply_sql.py "$REL/sql/candidate.sql" "$ADM" | grep -E "committed|rolled|message"
 L=$RUN/local-data
