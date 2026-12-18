@@ -1,0 +1,55 @@
+# Production uptime check (18 December 2026).
+#
+# Every 10 minutes GitHub checks the production API and scan service from
+# outside. A failed run makes GitHub email the repository owner (GitHub's
+# default notification for failed workflows). Checks run only public URLs and
+# use no secrets: this repository is public.
+#
+# GitHub runs schedules on a best-effort basis (runs can start late), and it
+# turns a schedule off after 60 days without repository activity; it emails
+# before it does. Run it by hand from the Actions tab with "Run workflow".
+name: Production uptime
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: production-uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check production endpoints
+        shell: bash
+        run: |
+          set -u
+          urls=(
+            "https://api.bindergem.com/health"
+            "https://scan.bindergem.com/api/v1/health"
+            "https://scan.bindergem.com/api/v1/card-index/manifest"
+            "https://scan.bindergem.com/api/v1/card-prices/manifest"
+          )
+          failed=0
+          for url in "${urls[@]}"; do
+            code=000
+            # Three tries, 20 seconds apart, so one slow answer is not an alert.
+            for attempt in 1 2 3; do
+              code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$url" || true)
+              [ "$code" = 200 ] && break
+              sleep 20
+            done
+            if [ "$code" = 200 ]; then
+              echo "ok   $code $url"
+            else
+              echo "::error title=Down::$url answered $code"
+              failed=1
+            fi
+          done
+          exit $failed
