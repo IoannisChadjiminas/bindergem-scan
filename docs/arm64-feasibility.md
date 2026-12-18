@@ -120,7 +120,7 @@ with `api/tests/test_reference_features.py`).
 | `staging-recognition.env` | `api/scripts/recognition_settings.py` on staging | recognition flags and thresholds only |
 | photo panel | `api/scripts/pack_replay_panel.py` | 150 frozen listing photos (+5 optional phone captures) |
 
-**Never** copy: `/etc/scanapp-staging/planetscale.env`, any `.env`/`.env-prod`, the
+**Never** copy: `/etc/bindergem-scan-staging/planetscale.env`, any `.env`/`.env-prod`, the
 container environment (`docker inspect … Env`, `docker exec … env`), `results.sqlite`,
 sessions, `/data/review`, captures, portfolios, helper credentials, or the whole `/data`
 volume. The box needs no database connection.
@@ -128,13 +128,13 @@ volume. The box needs no database connection.
 ## Steps
 
 Placeholders: `STAGING` is your SSH alias for the staging host, `BOX` is the test box's
-IPv4 address, `KIT=~/scanapp-arm-kit` is a folder on your Mac. Run Mac commands from this
+IPv4 address, `KIT=~/bindergem-scan-arm-kit` is a folder on your Mac. Run Mac commands from this
 repository checkout.
 
 ### 1. Gather the kit on your Mac (read-only on staging)
 
 ```bash
-mkdir -p ~/scanapp-arm-kit/data ~/scanapp-arm-kit/results
+mkdir -p ~/bindergem-scan-arm-kit/data ~/bindergem-scan-arm-kit/results
 ```
 
 **a. Catalogue export.** The 2026-10-19 experiment left one on staging in `/root/bench`.
@@ -158,7 +158,7 @@ Set `VOL` to the source path of `/data`, both on staging and in your Mac shell (
 rsync commands below use it). Then, on staging:
 
 ```bash
-docker run --rm --env-file /etc/scanapp-staging/planetscale.env --env-file /etc/scanapp-staging/catalogue-release.env -e CATALOGUE_BACKEND=planetscale -e DATA_DIR=/data -v /root/arm-export/scratch:/data -v "$VOL/models:/data/models:ro" -v "$VOL/reference-images:/data/reference-images:ro" -v /root/arm-export/export_cloud_snapshot.py:/app/scripts/export_cloud_snapshot.py:ro -v /root/arm-export/out:/out <staging-api-image> python /app/scripts/export_cloud_snapshot.py --out /out
+docker run --rm --env-file /etc/bindergem-scan-staging/planetscale.env --env-file /etc/bindergem-scan-staging/catalogue-release.env -e CATALOGUE_BACKEND=planetscale -e DATA_DIR=/data -v /root/arm-export/scratch:/data -v "$VOL/models:/data/models:ro" -v "$VOL/reference-images:/data/reference-images:ro" -v /root/arm-export/export_cloud_snapshot.py:/app/scripts/export_cloud_snapshot.py:ro -v /root/arm-export/out:/out <staging-api-image> python /app/scripts/export_cloud_snapshot.py --out /out
 ```
 
 It prints card counts and checksums only. Expect `cards` 50270 and `import_id`
@@ -166,26 +166,26 @@ It prints card counts and checksums only. Expect `cards` 50270 and `import_id`
 empty results database).
 
 **b. Copy the public data down.** `ARTWORK_BUNDLE_DIR` and `REFERENCE_FEATURES_DIR` are
-the selectors in `/etc/scanapp-staging/catalogue-release.env`. Read just those two lines
+the selectors in `/etc/bindergem-scan-staging/catalogue-release.env`. Read just those two lines
 with `grep -E '^(ARTWORK_BUNDLE_DIR|REFERENCE_FEATURES_DIR)=' …`. Check sizes first with
 `du -sh`. The reference images are several GB.
 
 ```bash
-rsync -a STAGING:/root/arm-export/out/ ~/scanapp-arm-kit/data/
+rsync -a STAGING:/root/arm-export/out/ ~/bindergem-scan-arm-kit/data/
 ```
 
 ```bash
-rsync -a STAGING:"$VOL/reference-images/" ~/scanapp-arm-kit/data/reference-images/
+rsync -a STAGING:"$VOL/reference-images/" ~/bindergem-scan-arm-kit/data/reference-images/
 ```
 
 ```bash
-rsync -a --include='*.onnx' --exclude='*' STAGING:"$VOL/models/" ~/scanapp-arm-kit/data/models/
+rsync -a --include='*.onnx' --exclude='*' STAGING:"$VOL/models/" ~/bindergem-scan-arm-kit/data/models/
 ```
 
 For the artwork bundle, keep its path relative to `/data`. For example,
 `/data/artwork/PS-CATALOGUE-EN-JA-SETH3-20261017` goes to
-`~/scanapp-arm-kit/data/artwork/PS-CATALOGUE-EN-JA-SETH3-20261017`. For the x86
-features, copy `manifest.json` only (to `~/scanapp-arm-kit/x86-features-manifest.json`).
+`~/bindergem-scan-arm-kit/data/artwork/PS-CATALOGUE-EN-JA-SETH3-20261017`. For the x86
+features, copy `manifest.json` only (to `~/bindergem-scan-arm-kit/x86-features-manifest.json`).
 Map each `/data/...` path to `$VOL/...` on the host.
 
 **c. Recognition settings.** This prints only flags, thresholds, version strings and
@@ -193,7 +193,7 @@ bundle folder names, never URLs, tokens or keys. It reads the API's `Settings`, 
 environment:
 
 ```bash
-ssh STAGING "docker exec -i <staging-api-container> python -" < api/scripts/recognition_settings.py > ~/scanapp-arm-kit/staging-recognition.env
+ssh STAGING "docker exec -i <staging-api-container> python -" < api/scripts/recognition_settings.py > ~/bindergem-scan-arm-kit/staging-recognition.env
 ```
 
 Look at the file before you use it. It must contain only `KEY=value` lines for
@@ -203,11 +203,11 @@ recognition settings.
 `datasets/review`. Each photo is checked against its recorded sha256.
 
 ```bash
-.venv/bin/python api/scripts/pack_replay_panel.py --cases data/latency/staging-reference027-20261003/regression-cached.jsonl --repo-root . --out ~/scanapp-arm-kit/panel
+.venv/bin/python api/scripts/pack_replay_panel.py --cases data/latency/staging-reference027-20261003/regression-cached.jsonl --repo-root . --out ~/bindergem-scan-arm-kit/panel
 ```
 
 ```bash
-cp data/latency/ocr-grading-cpu-20261019-raw/baseline.jsonl ~/scanapp-arm-kit/results/staging-x86-baseline.jsonl
+cp data/latency/ocr-grading-cpu-20261019-raw/baseline.jsonl ~/bindergem-scan-arm-kit/results/staging-x86-baseline.jsonl
 ```
 
 The five `phone_capture`/`reported_phone` cases are real user captures. They exist only
@@ -218,22 +218,22 @@ include them, copy them from the bench folder on staging into a local folder and
 **e. Image and scripts.** Build the arm64 API image from this branch and save it:
 
 ```bash
-docker buildx build --platform linux/arm64 -f docker/api.Dockerfile -t scanapp-api:arm64-$(git rev-parse --short HEAD) --load .
+docker buildx build --platform linux/arm64 -f docker/api.Dockerfile -t bindergem-scan-api:arm64-$(git rev-parse --short HEAD) --load .
 ```
 
 ```bash
-docker save scanapp-api:arm64-$(git rev-parse --short HEAD) | gzip > ~/scanapp-arm-kit/scanapp-api-arm64.tar.gz
+docker save bindergem-scan-api:arm64-$(git rev-parse --short HEAD) | gzip > ~/bindergem-scan-arm-kit/bindergem-scan-api-arm64.tar.gz
 ```
 
 ```bash
-cp -R api/scripts ~/scanapp-arm-kit/scripts
+cp -R api/scripts ~/bindergem-scan-arm-kit/scripts
 ```
 
 ### 2. Create the box (you, in the Hetzner console)
 
 - Type **CAX21** (Arm64, 4 vCPU, 8 GB, 80 GB disk), image **Ubuntu 24.04**, any EU
   location that offers CAX, your SSH key, no backups or volumes. Name it
-  `scanapp-arm-test`.
+  `bindergem-scan-arm-test`.
 - Firewall: allow inbound TCP 22 from your own IP only. The API is never exposed;
   all traffic stays inside the box.
 - Billing is hourly while the server exists, even when powered off. Delete it when
@@ -265,13 +265,13 @@ cgroup v2.
 From the Mac:
 
 ```bash
-rsync -a --info=progress2 ~/scanapp-arm-kit/ root@BOX:/srv/scanapp-arm/
+rsync -a --info=progress2 ~/bindergem-scan-arm-kit/ root@BOX:/srv/bindergem-scan-arm/
 ```
 
 On the box:
 
 ```bash
-gunzip -c /srv/scanapp-arm/scanapp-api-arm64.tar.gz | docker load && docker images scanapp-api
+gunzip -c /srv/bindergem-scan-arm/bindergem-scan-api-arm64.tar.gz | docker load && docker images bindergem-scan-api
 ```
 
 To build on the box instead, copy a `git archive` tarball of this branch (never a
@@ -283,14 +283,14 @@ Set `IMG` to the loaded tag. Run a smoke build first. It is disposable and fails
 any path or image is wrong:
 
 ```bash
-IMG=scanapp-api:arm64-<sha>; docker run --rm --network none -v /srv/scanapp-arm/data:/data -v /srv/scanapp-arm:/kit:ro "$IMG" python /kit/scripts/build_reference_features.py --data-dir /data --output /data/reference-features/smoke-aarch64 --workers 4 --expect-architecture aarch64 --expect-import-id PS-CATALOGUE-EN-JA-ENID2-20261019 --expect-cards 50270 --limit 500 --compare-manifest /kit/x86-features-manifest.json --native-check 50
+IMG=bindergem-scan-api:arm64-<sha>; docker run --rm --network none -v /srv/bindergem-scan-arm/data:/data -v /srv/bindergem-scan-arm:/kit:ro "$IMG" python /kit/scripts/build_reference_features.py --data-dir /data --output /data/reference-features/smoke-aarch64 --workers 4 --expect-architecture aarch64 --expect-import-id PS-CATALOGUE-EN-JA-ENID2-20261019 --expect-cards 50270 --limit 500 --compare-manifest /kit/x86-features-manifest.json --native-check 50
 ```
 
 Then the full build. The estimate is about 30-60 minutes, scaled from the Mac subset and
 not measured on Ampere. Run it inside `tmux` or with `nohup`:
 
 ```bash
-docker run --rm --network none -v /srv/scanapp-arm/data:/data -v /srv/scanapp-arm:/kit:ro "$IMG" python /kit/scripts/build_reference_features.py --data-dir /data --output /data/reference-features/PS-CATALOGUE-EN-JA-ENID2-20261019-aarch64 --workers 4 --expect-architecture aarch64 --expect-import-id PS-CATALOGUE-EN-JA-ENID2-20261019 --expect-cards 50270 --compare-manifest /kit/x86-features-manifest.json --mirror-unavailable display_only_no_vectors --native-check 200 | tee /srv/scanapp-arm/results/features-build.log
+docker run --rm --network none -v /srv/bindergem-scan-arm/data:/data -v /srv/bindergem-scan-arm:/kit:ro "$IMG" python /kit/scripts/build_reference_features.py --data-dir /data --output /data/reference-features/PS-CATALOGUE-EN-JA-ENID2-20261019-aarch64 --workers 4 --expect-architecture aarch64 --expect-import-id PS-CATALOGUE-EN-JA-ENID2-20261019 --expect-cards 50270 --compare-manifest /kit/x86-features-manifest.json --mirror-unavailable display_only_no_vectors --native-check 200 | tee /srv/bindergem-scan-arm/results/features-build.log
 ```
 
 The last line is a JSON summary. Check it for `"validated": true`,
@@ -307,9 +307,9 @@ Start from staging's settings. Swap in the local backend and the Arm features, a
 off every background job that would burn CPU during the replay:
 
 ```bash
-cd /srv/scanapp-arm && grep -vE '^(CATALOGUE_BACKEND|REFERENCE_FEATURES_DIR|ARTWORK_BUNDLE_DIR)=' staging-recognition.env > box.env && cat >> box.env <<'EOF'
+cd /srv/bindergem-scan-arm && grep -vE '^(CATALOGUE_BACKEND|REFERENCE_FEATURES_DIR|ARTWORK_BUNDLE_DIR)=' staging-recognition.env > box.env && cat >> box.env <<'EOF'
 DATA_DIR=/data
-TMP_DIR=/tmp/scanapp
+TMP_DIR=/tmp/bindergem-scan
 CATALOGUE_BACKEND=sqlite
 REFERENCE_FEATURES_DIR=/data/reference-features/PS-CATALOGUE-EN-JA-ENID2-20261019-aarch64
 ARTWORK_BUNDLE_DIR=/data/<same path below /data as on staging>
@@ -332,11 +332,11 @@ host; on 2026-10-19 both gave the same CPU per scan. The memory limit matches
 the staging compose file.
 
 ```bash
-docker run -d --name scanapp-arm-api --cpus 2 --memory 3072m --memory-swap 4096m --env-file /srv/scanapp-arm/box.env -v /srv/scanapp-arm/data:/data -v /srv/scanapp-arm:/kit:ro -v /srv/scanapp-arm/results:/results "$IMG"
+docker run -d --name bindergem-scan-arm-api --cpus 2 --memory 3072m --memory-swap 4096m --env-file /srv/bindergem-scan-arm/box.env -v /srv/bindergem-scan-arm/data:/data -v /srv/bindergem-scan-arm:/kit:ro -v /srv/bindergem-scan-arm/results:/results "$IMG"
 ```
 
 ```bash
-sleep 60; docker exec scanapp-arm-api python -c "import urllib.request,json; h=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')); print(h['status'], h['ready'], h['catalogue_version'], h['detail'])"
+sleep 60; docker exec bindergem-scan-arm-api python -c "import urllib.request,json; h=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')); print(h['status'], h['ready'], h['catalogue_version'], h['detail'])"
 ```
 
 Expect `ok True`. If it says not ready, `detail` names the artifact that was refused,
@@ -344,7 +344,7 @@ for example a reference-feature contract mismatch. Then confirm that recognition
 settings equal staging's, apart from the keys changed on purpose:
 
 ```bash
-docker exec -i scanapp-arm-api python - --check /kit/staging-recognition.env --ignore CATALOGUE_BACKEND --ignore REFERENCE_FEATURES_DIR < /srv/scanapp-arm/scripts/recognition_settings.py
+docker exec -i bindergem-scan-arm-api python - --check /kit/staging-recognition.env --ignore CATALOGUE_BACKEND --ignore REFERENCE_FEATURES_DIR < /srv/bindergem-scan-arm/scripts/recognition_settings.py
 ```
 
 It must print `0 differing recognition settings`.
@@ -355,11 +355,11 @@ This mirrors the staging baseline: no `graded` hint, one scan at a time, CPU fro
 container cgroup until it has been idle for 1.2 s. Each run takes roughly 15-30 minutes.
 
 ```bash
-docker exec scanapp-arm-api python /kit/scripts/cpu_replay.py --panel /kit/panel/panel.json --root /kit/panel --out /results/arm64-run1.jsonl
+docker exec bindergem-scan-arm-api python /kit/scripts/cpu_replay.py --panel /kit/panel/panel.json --root /kit/panel --out /results/arm64-run1.jsonl
 ```
 
 ```bash
-docker restart scanapp-arm-api && sleep 60 && docker exec scanapp-arm-api python /kit/scripts/cpu_replay.py --panel /kit/panel/panel.json --root /kit/panel --out /results/arm64-run2.jsonl
+docker restart bindergem-scan-arm-api && sleep 60 && docker exec bindergem-scan-arm-api python /kit/scripts/cpu_replay.py --panel /kit/panel/panel.json --root /kit/panel --out /results/arm64-run2.jsonl
 ```
 
 Optional: production would have 4 vCPU. Repeat once with `--cpus 4` to see latency at
@@ -371,15 +371,15 @@ Each row also records `rss_mb`, `peak_rss_mb` (the API process's VmHWM) and
 ### 9. Compare (on the Mac)
 
 ```bash
-rsync -a root@BOX:/srv/scanapp-arm/results/ ~/scanapp-arm-kit/results/
+rsync -a root@BOX:/srv/bindergem-scan-arm/results/ ~/bindergem-scan-arm-kit/results/
 ```
 
 ```bash
-.venv/bin/python api/scripts/compare_replay.py ~/scanapp-arm-kit/results/staging-x86-baseline.jsonl ~/scanapp-arm-kit/results/arm64-run1.jsonl ~/scanapp-arm-kit/results/arm64-run2.jsonl > ~/scanapp-arm-kit/results/arm64-vs-staging.json
+.venv/bin/python api/scripts/compare_replay.py ~/bindergem-scan-arm-kit/results/staging-x86-baseline.jsonl ~/bindergem-scan-arm-kit/results/arm64-run1.jsonl ~/bindergem-scan-arm-kit/results/arm64-run2.jsonl > ~/bindergem-scan-arm-kit/results/arm64-vs-staging.json
 ```
 
 ```bash
-.venv/bin/python api/scripts/compare_replay.py ~/scanapp-arm-kit/results/arm64-run1.jsonl ~/scanapp-arm-kit/results/arm64-run2.jsonl > ~/scanapp-arm-kit/results/arm64-repeat.json
+.venv/bin/python api/scripts/compare_replay.py ~/bindergem-scan-arm-kit/results/arm64-run1.jsonl ~/bindergem-scan-arm-kit/results/arm64-run2.jsonl > ~/bindergem-scan-arm-kit/results/arm64-repeat.json
 ```
 
 Per variant, the output has: `answer_changes` and `answer_changed_ids` (card_id or

@@ -7,7 +7,7 @@
 # What it does with --run, on $HOST (default auctaro-staging):
 #   1. Copies this branch's api/app and api/scripts, the panel, and the simulated phone hints to
 #      $BENCH (a new directory). Records the live API container's id, image and state.
-#   2. Stops ONLY the live ScanApp API container (web, scraper and every other service on the host
+#   2. Stops ONLY the live BinderGem Scan API container (web, scraper and every other service on the host
 #      keep running; staging scans fail with 502 until step 5). A trap restarts it on any exit.
 #   3. Runs a throwaway container `bench-api` from the live API's own image and environment, with
 #      this branch's code mounted read-only, the live data volume mounted READ-ONLY at /data, and a
@@ -23,11 +23,11 @@ cd "$(dirname "$0")/.."
 HOST="${STAGING_SSH:-auctaro-staging}"
 DOCKER="${STAGING_DOCKER:-docker}"
 BENCH="${BENCH_DIR:-/root/bench-client-text}"
-LIVE="${LIVE_API:-scanapp-scanapp-z1mwj4-api-1}"
-VOLUME="${DATA_VOLUME:-scanapp-scanapp-z1mwj4_scanapp-data}"
+LIVE="${LIVE_API:-bindergem-scan-ee65fw-api-1}"
+VOLUME="${DATA_VOLUME:-bindergem-scan-data}"
 PANEL="${PANEL_DIR:?set PANEL_DIR to the folder holding cases.json and photos/}"
-HINTS="${HINTS_FILE:-$HOME/WebstormProjects/scanapp/data/latency/staging-reference027-20261003/device-text-hints-apple-vision-20261020.jsonl}"
-LOCAL_OUT="${LOCAL_OUT:-$HOME/WebstormProjects/scanapp/data/latency/device-text-hints-20261020/staging}"
+HINTS="${HINTS_FILE:-$HOME/WebstormProjects/bindergem-scan/data/latency/staging-reference027-20261003/device-text-hints-apple-vision-20261020.jsonl}"
+LOCAL_OUT="${LOCAL_OUT:-$HOME/WebstormProjects/bindergem-scan/data/latency/device-text-hints-20261020/staging}"
 RUNS="${RUNS:-base footer base2 footer2}"
 COMMIT="$(git rev-parse --short HEAD)"
 

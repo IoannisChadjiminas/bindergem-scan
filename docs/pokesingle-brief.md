@@ -1,7 +1,7 @@
 # PokeSingle — product & architecture brief
 
 **For:** product designer and software architect  
-**From:** engineering (current experiment: Scanapp)  
+**From:** engineering (current experiment: BinderGem Scan)  
 **Brand:** PokeSingle  
 **Line:** Scan. Collect. Sell.  
 **Domain:** bindergem.com (primary). CardExact.com is a spare only, not the product name.
@@ -102,7 +102,7 @@ Design and architecture should make Phase 1 beautiful and Phase 2–3 possible w
 
 ### Phase 0 — today (exists)
 
-Working experiment branded “Scanapp”:
+Working experiment branded “BinderGem Scan”:
 
 - Web: camera or upload, crop, scan, confirm/correct/reject.
 - API: DINOv2 retrieval + RapidOCR rerank, EN/JA/ZH-CN/ZH-TW catalogue.

@@ -1,7 +1,7 @@
 export const PARSER_VERSION = "offers-v1";
-export const IDLE_ALARM = "scanapp-cardmarket-idle";
-export const WAIT_ALARM = "scanapp-cardmarket-wait";
-export const RENEW_ALARM = "scanapp-cardmarket-renew";
+export const IDLE_ALARM = "bindergem-scan-cardmarket-idle";
+export const WAIT_ALARM = "bindergem-scan-cardmarket-wait";
+export const RENEW_ALARM = "bindergem-scan-cardmarket-renew";
 export const IDLE_PERIOD_MINUTES = 0.5;
 export const POLL_MS = 1_000;
 export const NAV_SPACING_MS = 2_000;

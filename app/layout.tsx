@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Scanapp",
+  title: "BinderGem Scan",
   description: "Visual identification experiment for Pokémon cards.",
 };
 

@@ -1,11 +1,11 @@
 -- Prepared for review; NOT applied. Scanner tables in bindergem-production only.
 -- Use a pre-existing dedicated user-defined runtime role without broad data roles.
 -- Connect with a private libpq service definition, not a URL in shell arguments.
--- PGSERVICE=scanapp-production-admin psql -v ON_ERROR_STOP=1 -v scanapp_role=<name> -f docs/sql/scanapp-production.sql
+-- PGSERVICE=bindergem-scan-production-admin psql -v ON_ERROR_STOP=1 -v bindergem_scan_role=<name> -f docs/sql/bindergem-scan-production.sql
 \set ON_ERROR_STOP on
-\if :{?scanapp_role}
+\if :{?bindergem_scan_role}
 \else
-  \echo 'Missing scanapp_role variable; no changes applied.'
+  \echo 'Missing bindergem_scan_role variable; no changes applied.'
   \quit 2
 \endif
 BEGIN;
@@ -13,16 +13,16 @@ DO $$ BEGIN
   -- Every PlanetScale database is named `postgres` inside; its branch ID (from
   -- `pscale branch show bindergem-production main`) is in cluster_name.
   IF position('-eymnv69wyi8n/' in current_setting('cluster_name') || '/') = 0 THEN
-    RAISE EXCEPTION 'Wrong database for ScanApp production schema';
+    RAISE EXCEPTION 'Wrong database for BinderGem Scan production schema';
   END IF;
 END $$;
-SELECT set_config('scanapp.production_role', :'scanapp_role', true);
+SELECT set_config('bindergem-scan.production_role', :'bindergem_scan_role', true);
 DO $$
 DECLARE target_role record; relation record;
 BEGIN
   SELECT oid, rolsuper, rolbypassrls INTO target_role FROM pg_roles
-    WHERE rolname = current_setting('scanapp.production_role');
-  IF NOT FOUND THEN RAISE EXCEPTION 'Create the dedicated ScanApp runtime role first'; END IF;
+    WHERE rolname = current_setting('bindergem-scan.production_role');
+  IF NOT FOUND THEN RAISE EXCEPTION 'Create the dedicated BinderGem Scan runtime role first'; END IF;
   IF target_role.rolsuper OR target_role.rolbypassrls
      OR pg_has_role(target_role.oid, 'pg_read_all_data', 'MEMBER')
      OR pg_has_role(target_role.oid, 'pg_write_all_data', 'MEMBER')
@@ -69,11 +69,11 @@ CREATE TABLE IF NOT EXISTS price_sales_daily (
         price DOUBLE PRECISION NOT NULL,
         PRIMARY KEY (product_url, day)
     );
-GRANT USAGE ON SCHEMA public TO :"scanapp_role";
-GRANT SELECT, INSERT, DELETE ON public.portfolio_products TO :"scanapp_role";
+GRANT USAGE ON SCHEMA public TO :"bindergem_scan_role";
+GRANT SELECT, INSERT, DELETE ON public.portfolio_products TO :"bindergem_scan_role";
 GRANT SELECT, INSERT, UPDATE ON
     public.price_guide_import_days,
-    public.price_history_daily, public.price_sales_daily TO :"scanapp_role";
+    public.price_history_daily, public.price_sales_daily TO :"bindergem_scan_role";
 COMMIT;
 -- No grants to auth/user tables, no CREATE grant, and no password is stored here.
 -- Do not give this role pg_read_all_data, pg_write_all_data, or migration privileges.

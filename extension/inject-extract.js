@@ -1,4 +1,4 @@
-function scanappParseAmount(text) {
+function bindergemScanParseAmount(text) {
   const source = String(text || "").replace(/\s/g, "");
   const european = source.match(/(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})/);
   const us = source.match(/(\d{1,3}(?:,\d{3})+\.\d{2}|\d+\.\d{2})/);
@@ -31,7 +31,7 @@ function scanappParseAmount(text) {
   return Math.round(amount * 100) / 100;
 }
 
-function scanappCollectCardmarket() {
+function bindergemScanCollectCardmarket() {
   const href = window.location.href;
   const title = document.title || "";
   const root = document;
@@ -90,7 +90,7 @@ function scanappCollectCardmarket() {
     if (!offer || offer.closest(".mobile-offer-container")) {
       continue;
     }
-    const amount = scanappParseAmount(offer.textContent || "");
+    const amount = bindergemScanParseAmount(offer.textContent || "");
     if (!label || amount == null) {
       continue;
     }
@@ -115,7 +115,7 @@ function scanappCollectCardmarket() {
       if (!match) {
         continue;
       }
-      const amount = scanappParseAmount(`${match[1]} €`);
+      const amount = bindergemScanParseAmount(`${match[1]} €`);
       if (amount == null) {
         continue;
       }
@@ -153,4 +153,4 @@ function scanappCollectCardmarket() {
   };
 }
 
-scanappCollectCardmarket();
+bindergemScanCollectCardmarket();

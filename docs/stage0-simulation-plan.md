@@ -1,6 +1,6 @@
 # Plan: simulate stage 0 on the frozen panel and estimate stage 1
 
-**Repo:** ScanApp (`~/WebstormProjects/scanapp`). Work on a new branch from latest `origin/main`.
+**Repo:** BinderGem Scan (`~/WebstormProjects/bindergem-scan`). Work on a new branch from latest `origin/main`.
 **Rules:**
 - **Local only:** no deploys, and staging is **read-only**.
 - **Never copy credentials** or container environments.

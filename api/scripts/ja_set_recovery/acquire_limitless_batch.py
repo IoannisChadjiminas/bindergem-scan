@@ -89,7 +89,7 @@ def main():
             continue
         if filename.exists():
             raise ValueError(f"unrecorded image: {filename}")
-        request = urllib.request.Request(url, headers={"User-Agent": "ScanappCatalogueRecovery/1.0"})
+        request = urllib.request.Request(url, headers={"User-Agent": "BinderGemCatalogueRecovery/1.0"})
         with urllib.request.urlopen(request, timeout=45) as response:
             if response.url != url:
                 raise ValueError("unexpected redirect")

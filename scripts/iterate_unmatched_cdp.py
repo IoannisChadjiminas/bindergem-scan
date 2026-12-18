@@ -3,7 +3,7 @@
 
 One Chrome tab. Cloudflare captcha uses one OS mouse click. Error 1015
 closes Chrome, waits, then resumes the same URL. Touch
-/tmp/scanapp-unmatched-cdp.stop to halt.
+/tmp/bindergem-scan-unmatched-cdp.stop to halt.
 """
 
 from __future__ import annotations
@@ -26,20 +26,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cdp_listing import listing_image_helpers  # noqa: E402
 
-API_BASE = os.environ.get("SCANAPP_API_BASE", "http://127.0.0.1:8000/api/v1")
-TOKEN_PATH = Path(os.environ.get("SCANAPP_CDP_TOKEN_FILE", "/tmp/scanapp-cdp-helper.token"))
-STATE_PATH = Path("/tmp/scanapp-unmatched-cdp.state.json")
-LOG_PATH = Path("/tmp/scanapp-unmatched-cdp.log")
-STOP_PATH = Path("/tmp/scanapp-unmatched-cdp.stop")
+API_BASE = os.environ.get("SCAN_API_BASE", "http://127.0.0.1:8000/api/v1")
+TOKEN_PATH = Path(os.environ.get("SCAN_CDP_TOKEN_FILE", "/tmp/bindergem-scan-cdp-helper.token"))
+STATE_PATH = Path("/tmp/bindergem-scan-unmatched-cdp.state.json")
+LOG_PATH = Path("/tmp/bindergem-scan-unmatched-cdp.log")
+STOP_PATH = Path("/tmp/bindergem-scan-unmatched-cdp.stop")
 BATCH = 50
 PAGE_DEADLINE_S = 12.0
-NAV_GAP_MIN_S = float(os.environ.get("SCANAPP_CDP_NAV_GAP_MIN_S", "2"))
-NAV_GAP_MAX_S = float(os.environ.get("SCANAPP_CDP_NAV_GAP_MAX_S", "10"))
+NAV_GAP_MIN_S = float(os.environ.get("SCAN_CDP_NAV_GAP_MIN_S", "2"))
+NAV_GAP_MAX_S = float(os.environ.get("SCAN_CDP_NAV_GAP_MAX_S", "10"))
 POLL_S = 0.03
 CF_MAX_S = 40.0
-RATE_LIMIT_PAUSE_S = float(os.environ.get("SCANAPP_CDP_RATE_LIMIT_S", "900"))
-RATE_LIMIT_MAX_S = float(os.environ.get("SCANAPP_CDP_RATE_LIMIT_MAX_S", "3600"))
-COOLDOWN_PATH = Path("/tmp/scanapp-unmatched-cdp.cooldown")
+RATE_LIMIT_PAUSE_S = float(os.environ.get("SCAN_CDP_RATE_LIMIT_S", "900"))
+RATE_LIMIT_MAX_S = float(os.environ.get("SCAN_CDP_RATE_LIMIT_MAX_S", "3600"))
+COOLDOWN_PATH = Path("/tmp/bindergem-scan-unmatched-cdp.cooldown")
 
 INSPECT_JS = (
     "(() => {\n"

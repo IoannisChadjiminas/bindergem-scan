@@ -8,7 +8,7 @@ Files:
 |---|---|
 | `compose.scraper-host.yaml` | Lanes `scraper-a` and `scraper-b`, same image and settings as the staging `scraper` service, ports bound to a private address |
 | `docker/scraper-host.env.example` | The host's `.env`, without secrets |
-| `scripts/scraper-host/bootstrap.sh` | One-time host setup: checks, Docker, `/opt/scanapp-scraper`, ufw for SSH only |
+| `scripts/scraper-host/bootstrap.sh` | One-time host setup: checks, Docker, `/opt/bindergem-scan-scraper`, ufw for SSH only |
 | `scripts/scraper-host/deploy.sh` | Syncs the build context from this checkout, builds, starts the lanes, waits for healthy, checks the API container can reach them |
 
 ## Server
@@ -50,14 +50,14 @@ Set `SCRAPER_BIND_ADDR` to the scraper's private address from the option you pic
 3. Write the host's `.env`:
 
    ```bash
-   scp docker/scraper-host.env.example root@<scraper-public-ip>:/opt/scanapp-scraper/.env
-   ssh root@<scraper-public-ip> 'chmod 600 /opt/scanapp-scraper/.env && ${EDITOR:-nano} /opt/scanapp-scraper/.env'
+   scp docker/scraper-host.env.example root@<scraper-public-ip>:/opt/bindergem-scan-scraper/.env
+   ssh root@<scraper-public-ip> 'chmod 600 /opt/bindergem-scan-scraper/.env && ${EDITOR:-nano} /opt/bindergem-scan-scraper/.env'
    ```
 
    `SCRAPER_API_KEY` and the `PROXY_*` values are the ones the staging scraper runs with. This prints secrets to your terminal:
 
    ```bash
-   ssh auctaro-staging "docker inspect scanapp-scanapp-z1mwj4-scraper-1 --format '{{range .Config.Env}}{{println .}}{{end}}'" \
+   ssh auctaro-staging "docker inspect bindergem-scan-ee65fw-scraper-1 --format '{{range .Config.Env}}{{println .}}{{end}}'" \
      | grep -E '^(SCRAPER_API_KEY|PROXY_)'
    ```
 
@@ -72,7 +72,7 @@ Set `SCRAPER_BIND_ADDR` to the scraper's private address from the option you pic
 5. Optional smoke test of one real page. This costs one paid page:
 
    ```bash
-   ssh auctaro-staging "docker exec scanapp-scanapp-z1mwj4-api-1 python -c \"
+   ssh auctaro-staging "docker exec bindergem-scan-ee65fw-api-1 python -c \"
    import os, httpx
    r = httpx.post('http://10.0.0.3:8001/scrape',
        json={'url': 'https://www.cardmarket.com/en/Pokemon/Products/Singles/151/Blastoise-ex-V1-MEW009', 'session_id': 'smoke-a'},
@@ -85,13 +85,13 @@ Set `SCRAPER_BIND_ADDR` to the scraper's private address from the option you pic
 
 ## Point the API at the new host
 
-**Before the lane pool exists (one lane).** `compose.dokploy.yaml` reads `SCRAPER_URL` from the environment and defaults to the local `http://scraper:8000`. In the Dokploy environment for scanapp, set `SCRAPER_URL=http://<SCRAPER_BIND_ADDR>:8001` and redeploy from Dokploy, not with a manual `docker compose`. The staging `scraper` container stays defined and idles at about 20 MB until it gets a request. Rollback: remove `SCRAPER_URL` and redeploy.
+**Before the lane pool exists (one lane).** `compose.dokploy.yaml` reads `SCRAPER_URL` from the environment and defaults to the local `http://scraper:8000`. In the Dokploy environment for bindergem-scan, set `SCRAPER_URL=http://<SCRAPER_BIND_ADDR>:8001` and redeploy from Dokploy, not with a manual `docker compose`. The staging `scraper` container stays defined and idles at about 20 MB until it gets a request. Rollback: remove `SCRAPER_URL` and redeploy.
 
 **After plan part 3 is merged.** Set `SCRAPER_URLS=http://<addr>:8001,http://<addr>:8002`. Then remove the staging `scraper` service from `compose.dokploy.yaml` to free its 1.5 GiB on the API host.
 
 ## Operate
 
-All on the scraper host, in `/opt/scanapp-scraper`:
+All on the scraper host, in `/opt/bindergem-scan-scraper`:
 
 | Task | Command |
 |---|---|

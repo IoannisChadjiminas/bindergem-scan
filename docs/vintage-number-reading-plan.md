@@ -43,7 +43,7 @@ Answered scans drop from 3–9 s to 0.02–0.3 s, so every extra number read is 
 ## Test data
 
 - **Unit tests** for the parser: `57/64●`, `4/102 ★`, `16/110`, `5764` → `57/64`, `l6/l02` → `16/102`, the `H`-prefix e-Card numbers, and `#16` promos.
-- **Fixtures from vintage photos.** Staging didn't keep these photos (`STORE_CAPTURES` is off). Use the frozen panel's vintage cards (e.g. `en:base1-15`, `en:base5-68`, `en:base1-9`, `en:base1-6` in ScanApp's `docs/experiments/stage0-simulation-20261021.md` lists), or ask the owner to turn on `STORE_CAPTURES` on staging for one test session and rescan about 20 vintage cards. Never put user photos in git; keep the fixtures local, as before.
+- **Fixtures from vintage photos.** Staging didn't keep these photos (`STORE_CAPTURES` is off). Use the frozen panel's vintage cards (e.g. `en:base1-15`, `en:base5-68`, `en:base1-9`, `en:base1-6` in BinderGem Scan's `docs/experiments/stage0-simulation-20261021.md` lists), or ask the owner to turn on `STORE_CAPTURES` on staging for one test session and rescan about 20 vintage cards. Never put user photos in git; keep the fixtures local, as before.
 - **Before / after on the same vintage photos:** the number-read rate (today about 6 of 26 on staging) and the median and p90 text time.
 
 ## Done when

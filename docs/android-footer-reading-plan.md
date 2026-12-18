@@ -10,15 +10,15 @@
 
 ## Why
 
-On the A55 157-photo frozen panel (labels in ScanApp `data/latency/android-recognition-parity-20261023/a55-fresh157-per-photo.json`), **70 photos had a readable card name but no valid collector number**, so stage 1/1b couldn't answer.
+On the A55 157-photo frozen panel (labels in BinderGem Scan `data/latency/android-recognition-parity-20261023/a55-fresh157-per-photo.json`), **70 photos had a readable card name but no valid collector number**, so stage 1/1b couldn't answer.
 
 Two server fixes are already merged, so the remaining gap is **on the phone**:
-- **ScanApp #69:** number repair, plus stage 1b on the server's frame.
-- **ScanApp #70:** raw `number_candidates` from #161.
+- **BinderGem Scan #69:** number repair, plus stage 1b on the server's frame.
+- **BinderGem Scan #70:** raw `number_candidates` from #161.
 
 They helped little (25 → 27 on the replay), because **most of those photos have no number-like text in the footer at all**. ML Kit doesn't see the number. It's tiny (a few pixels tall at the current crop scale), low-contrast, or sits next to glyphs.
 
-The captured OCR (2,833 ML Kit lines) is at `/tmp/a55-fastpath-ocr-157.json` on the Mac (copy it somewhere safe), and the photos are in ScanApp `data/latency/android-recognition-parity-20261023/frozen-panel/`.
+The captured OCR (2,833 ML Kit lines) is at `/tmp/a55-fastpath-ocr-157.json` on the Mac (copy it somewhere safe), and the photos are in BinderGem Scan `data/latency/android-recognition-parity-20261023/frozen-panel/`.
 
 ## Step 1: measure the number-read rate against the labels (baseline)
 
@@ -26,7 +26,7 @@ Add a diagnostic mode to the existing harness (PR #157), or a unit benchmark, th
 - `number_ok`: the catalogue-valid number equals the label
 - `number_wrong`: a valid number that **differs** from the label. **This must stay 0.**
 - `number_none`: no valid number
-- `candidate_repairable`: no valid number, but one of the raw candidates repairs to the label's number (as ScanApp's `stage1_text_repair.number_variants` would)
+- `candidate_repairable`: no valid number, but one of the raw candidates repairs to the label's number (as BinderGem Scan's `stage1_text_repair.number_variants` would)
 
 Break these down by era (modern bottom-left, vintage bottom-right, TG/GG, promo, Japanese) and record the time per photo (median and p90).
 

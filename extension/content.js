@@ -58,11 +58,11 @@ function mountMapButton() {
   if (classifyUrl(window.location.href) !== "product") {
     return;
   }
-  if (document.getElementById("scanapp-map-host")) {
+  if (document.getElementById("bindergem-scan-map-host")) {
     return;
   }
   const host = document.createElement("div");
-  host.id = "scanapp-map-host";
+  host.id = "bindergem-scan-map-host";
   host.style.position = "fixed";
   host.style.right = "16px";
   host.style.bottom = "16px";
@@ -96,7 +96,7 @@ function mountMapButton() {
       .muted { opacity: .75; font-size: 12px; }
     </style>
     <div class="card">
-      <div class="muted" id="label">Scanapp</div>
+      <div class="muted" id="label">BinderGem Scan</div>
       <button type="button" id="save">Save this URL</button>
       <button type="button" id="save-image" class="secondary" hidden>Save listing image</button>
     </div>

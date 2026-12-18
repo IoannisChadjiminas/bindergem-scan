@@ -25,7 +25,7 @@ from PIL import Image, ImageOps
 API_ROOT = "https://api.ebay.com"
 TOKEN_URL = f"{API_ROOT}/identity/v1/oauth2/token"
 SEARCH_URL = f"{API_ROOT}/buy/browse/v1/item_summary/search"
-DEFAULT_CREDENTIAL_FILE = Path.home() / "WebstormProjects/pokesingle-api/.secrets/ebay-api.env"
+DEFAULT_CREDENTIAL_FILE = Path.home() / "WebstormProjects/bindergem-api/.secrets/ebay-api.env"
 MANIFEST_FIELDS = (
     "photo", "bucket", "source_site", "page_url", "title", "photo_index",
     "width", "height", "long_edge",

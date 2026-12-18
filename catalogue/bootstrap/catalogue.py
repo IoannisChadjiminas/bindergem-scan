@@ -460,7 +460,7 @@ _TPC_COLLECTOR_RE = re.compile(
     r"&nbsp;([A-Za-z0-9]+)&nbsp;/&nbsp;([A-Za-z0-9.\-]+)&nbsp;"
 )
 _TPC_HEADERS = {
-    "User-Agent": "scanapp-catalogue/1.0",
+    "User-Agent": "bindergem-scan-catalogue/1.0",
     "Referer": f"{TPC_BASE}/card-search/index.php",
 }
 

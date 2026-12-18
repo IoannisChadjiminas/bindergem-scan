@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 BASE_URL = "https://www.pokemon-card.com"
-USER_AGENT = "scanapp-catalogue/1.0"
+USER_AGENT = "bindergem-scan-catalogue/1.0"
 
 
 def get(url: str, *, referer: str, retries: int = 3) -> bytes:

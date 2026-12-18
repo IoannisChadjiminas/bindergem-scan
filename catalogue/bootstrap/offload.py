@@ -75,7 +75,7 @@ def export_bundle(data_dir: Path, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     catalog = connect(data_dir / "catalog.sqlite")
     init_catalog(catalog)
-    staging = Path(tempfile.mkdtemp(prefix="scanapp-offload-"))
+    staging = Path(tempfile.mkdtemp(prefix="bindergem-scan-offload-"))
     extras_dir = staging / "extras"
     try:
         cards = []
@@ -119,7 +119,7 @@ def export_bundle(data_dir: Path, dest: Path) -> Path:
             (staging / "vectors" / preprocess / "ACTIVE").write_text(bundle.name + "\n")
             bundles[preprocess] = bundle.name
         manifest = {
-            "kind": "scanapp-index",
+            "kind": "bindergem-scan-index",
             "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "cards": len(cards),
             "expansion_products": len(expansions),
@@ -235,7 +235,7 @@ def _merge_helper_maps(extracted: Path, data_dir: Path) -> None:
 def apply_bundle(archive: Path, data_dir: Path) -> dict[str, Any]:
     if not archive.is_file():
         raise SystemExit(f"Missing bundle {archive}")
-    staging = Path(tempfile.mkdtemp(prefix="scanapp-apply-"))
+    staging = Path(tempfile.mkdtemp(prefix="bindergem-scan-apply-"))
     try:
         with tarfile.open(archive, "r") as tar:
             try:
@@ -321,8 +321,8 @@ def apply_bundle(archive: Path, data_dir: Path) -> dict[str, Any]:
 def default_export_path(data_dir: Path) -> Path:
     stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     if Path("/exports").is_dir():
-        return Path("/exports") / "scanapp-index.tar"
-    return data_dir / "exports" / f"scanapp-index-{stamp}.tar"
+        return Path("/exports") / "bindergem-scan-index.tar"
+    return data_dir / "exports" / f"bindergem-scan-index-{stamp}.tar"
 
 
 def main() -> None:

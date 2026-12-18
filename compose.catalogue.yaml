@@ -1,12 +1,12 @@
 # One-off catalogue builder. Not started by `docker compose up`.
-# Shares the `scanapp-data` volume with the local API when run from this repo.
+# Shares the `bindergem-scan-data` volume with the local API when run from this repo.
 
 services:
   catalogue:
     build:
       context: .
       dockerfile: catalogue/Dockerfile
-    image: scanapp-catalogue:local
+    image: bindergem-scan-catalogue:local
     environment:
       DATA_DIR: /data
       TCGDEX_IMAGE_QUALITY: ${TCGDEX_IMAGE_QUALITY:-high}
@@ -18,11 +18,11 @@ services:
       HF_HUB_DISABLE_TELEMETRY: "1"
       OMP_NUM_THREADS: ${OMP_NUM_THREADS:-1}
     volumes:
-      - scanapp-data:/data
+      - bindergem-scan-data:/data
       - ./api/app:/app/app
       - ./catalogue/bootstrap:/app/bootstrap
       - ./extra-cards:/extra-cards:ro
       - ./exports:/exports
 
 volumes:
-  scanapp-data:
+  bindergem-scan-data:

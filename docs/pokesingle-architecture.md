@@ -216,7 +216,7 @@ Phase 2: account merge. Helper credentials never ship in the app.
 ## 8. Repo & deploy
 
 ```
-scanapp/            FastAPI, catalogue builder, helper, experiment web
+bindergem-scan/            FastAPI, catalogue builder, helper, experiment web
 pokesingle_app/     Flutter: lib/scan/ml, lib/scan/camera, lib/api
 ```
 

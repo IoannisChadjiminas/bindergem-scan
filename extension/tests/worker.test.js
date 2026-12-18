@@ -990,11 +990,11 @@ test("sends an ntfy ping when Cloudflare pauses", async () => {
       return { pageUrl: href, products: [], nextPage: null, expansions: [], challenge: true };
     },
   });
-  await local.set({ ntfyTopic: "scanapp-cf-alerts-test" });
+  await local.set({ ntfyTopic: "bindergem-scan-cf-alerts-test" });
   tabs.set(9, { id: 9, url: index, active: true, documentId: "doc-9" });
   await worker.handleMessage({ type: "import-expansion-all" });
   assert.equal(ntfyPosts.length, 1);
-  assert.match(ntfyPosts[0].url, /ntfy\.sh\/scanapp-cf-alerts-test/);
+  assert.match(ntfyPosts[0].url, /ntfy\.sh\/bindergem-scan-cf-alerts-test/);
   assert.match(String(ntfyPosts[0].body), /Cloudflare/);
 });
 
@@ -1068,7 +1068,7 @@ test("startup unsticks a hung all-expansions crawl at the current set", async ()
   assert.match(stored.expansionNote, /Continue/);
 });
 
-test("keeps a helper token per Scanapp server", async () => {
+test("keeps a helper token per BinderGem Scan server", async () => {
   const { worker, local } = createHarness();
   await worker.handleMessage({
     type: "set-settings",

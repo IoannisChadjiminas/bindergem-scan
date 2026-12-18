@@ -40,7 +40,7 @@ from app.recognition.embed import DinoEmbedder  # noqa: E402
 from catalogue.bootstrap.checks import BLUR_LIMIT, MIN_SIDE, load_facts  # noqa: E402
 
 BASE = "https://www.pokemon-card.com"
-HEADERS = {"User-Agent": "scanapp-catalogue/1.0", "Referer": BASE + "/card-search/index.php"}
+HEADERS = {"User-Agent": "bindergem-scan-catalogue/1.0", "Referer": BASE + "/card-search/index.php"}
 GAP_S = 0.6
 SIMILAR = 0.85
 

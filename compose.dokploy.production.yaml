@@ -10,12 +10,12 @@ services:
     restart: unless-stopped
     # Kept outside Dokploy's Git checkout so redeploys never overwrite the secret.
     env_file:
-      - path: ${PLANETSCALE_ENV_FILE:-/etc/scanapp-production/planetscale.env}
+      - path: ${PLANETSCALE_ENV_FILE:-/etc/bindergem-scan-production/planetscale.env}
         required: true
         format: raw
       # Catalogue selectors and matching artifact paths live outside the checkout.
       # Missing release selection must fail deployment instead of loading an old import.
-      - path: ${CATALOGUE_RELEASE_ENV_FILE:-/etc/scanapp-production/catalogue-release.env}
+      - path: ${CATALOGUE_RELEASE_ENV_FILE:-/etc/bindergem-scan-production/catalogue-release.env}
         required: true
         format: raw
     environment:
@@ -26,8 +26,8 @@ services:
       CARD_PRICES_PUBLISH: ${CARD_PRICES_PUBLISH:-false}
       CARD_PRICES_DIR: ${CARD_PRICES_DIR:-/data/phone-prices}
       CATALOGUE_BACKEND: ${CATALOGUE_BACKEND:-planetscale}
-      PORTFOLIO_DATABASE_URL: ${PORTFOLIO_DATABASE_URL:?Set the production ScanApp portfolio database URL}
-      SCANAPP_SERVICE_TOKEN: ${SCANAPP_SERVICE_TOKEN:?Set the shared production service token}
+      PORTFOLIO_DATABASE_URL: ${PORTFOLIO_DATABASE_URL:?Set the production BinderGem Scan portfolio database URL}
+      SCAN_SERVICE_TOKEN: ${SCAN_SERVICE_TOKEN:?Set the shared production service token}
       PRODUCT_API_URL: ${PRODUCT_API_URL:-}
       PRODUCT_API_SCAN_GATE_READY: ${PRODUCT_API_SCAN_GATE_READY:-false}
       PRODUCT_API_PAID_GATE_READY: ${PRODUCT_API_PAID_GATE_READY:-false}
@@ -40,7 +40,7 @@ services:
       CARD_IMAGE_R2_ACCESS_KEY_ID: ${CARD_IMAGE_R2_ACCESS_KEY_ID:-}
       CARD_IMAGE_R2_SECRET_ACCESS_KEY: ${CARD_IMAGE_R2_SECRET_ACCESS_KEY:-}
       CARD_IMAGE_R2_BUCKET: ${CARD_IMAGE_R2_BUCKET:-}
-      TMP_DIR: /tmp/scanapp
+      TMP_DIR: /tmp/bindergem-scan
       PREPROCESS_CONFIG: ${PREPROCESS_CONFIG:-pad}
       USE_OCR: ${USE_OCR:-true}
       PARALLEL_GRADING: ${PARALLEL_GRADING:-true}
@@ -189,14 +189,14 @@ services:
       EBAY_REUSE_MINUTES: ${EBAY_REUSE_MINUTES:-360}
       EBAY_VISIT_DAILY: ${EBAY_VISIT_DAILY:-2000}
     volumes:
-      - scanapp-data:/data
-      - scanapp-tmp:/tmp/scanapp
+      - bindergem-scan-data:/data
+      - bindergem-scan-tmp:/tmp/bindergem-scan
     expose:
       - "8000"
     networks:
       default:
         aliases:
-          - scanapp-production-api
+          - bindergem-scan-production-api
     # Model/OCR buffers exceeded 1.5 GiB and swapped despite free host RAM.
     # With ~42k indexed cards, scans peak at ~2.1 GiB; 2 GiB was OOM-killed.
     # Provision host RAM for this service, the product API, Dokploy and the OS.
@@ -270,7 +270,7 @@ services:
     environment:
       SITE_ADDRESS: ":80"
       # The short name "api" also exists on dokploy-network for another app.
-      API_UPSTREAM: scanapp-production-api
+      API_UPSTREAM: bindergem-scan-production-api
     expose:
       - "80"
     networks:
@@ -278,8 +278,11 @@ services:
       - dokploy-network
 
 volumes:
-  scanapp-data:
-  scanapp-tmp:
+  # Fixed names, so renaming the Dokploy app (its compose project) never strands the data.
+  bindergem-scan-data:
+    name: bindergem-scan-data
+  bindergem-scan-tmp:
+    name: bindergem-scan-tmp
 
 networks:
   dokploy-network:

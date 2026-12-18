@@ -3,11 +3,11 @@ services:
     build:
       context: .
       dockerfile: docker/api.Dockerfile
-    image: scanapp-api:local
+    image: bindergem-scan-api:local
     environment:
       DATA_DIR: /data
       HEALTH_VECTOR_COVERAGE: ${HEALTH_VECTOR_COVERAGE:-false}
-      TMP_DIR: /tmp/scanapp
+      TMP_DIR: /tmp/bindergem-scan
       PREPROCESS_CONFIG: ${PREPROCESS_CONFIG:-pad}
       USE_OCR: ${USE_OCR:-true}
       ENABLE_MATCHED: ${ENABLE_MATCHED:-true}
@@ -23,9 +23,9 @@ services:
       STORE_ORIGINAL_UPLOADS: ${STORE_ORIGINAL_UPLOADS:-false}
       REVIEW_TOKEN: ${REVIEW_TOKEN:-}
     volumes:
-      - scanapp-data:/data
+      - bindergem-scan-data:/data
       - ./datasets/review:/data/review
-      - scanapp-tmp:/tmp/scanapp
+      - bindergem-scan-tmp:/tmp/bindergem-scan
     expose:
       - "8000"
     healthcheck:
@@ -45,7 +45,7 @@ services:
     build:
       context: .
       dockerfile: docker/web.Dockerfile
-    image: scanapp-web:local
+    image: bindergem-scan-web:local
     depends_on:
       api:
         condition: service_started
@@ -53,5 +53,5 @@ services:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}
 
 volumes:
-  scanapp-data:
-  scanapp-tmp:
+  bindergem-scan-data:
+  bindergem-scan-tmp:

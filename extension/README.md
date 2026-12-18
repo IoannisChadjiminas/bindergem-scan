@@ -1,6 +1,6 @@
-# Scanapp Cardmarket helper (Chrome)
+# BinderGem Scan Cardmarket helper (Chrome)
 
-The helper is a quiet background worker. Scanapp queues a product URL; this Chrome profile claims one job at a time, loads it in a dedicated inactive tab, and saves a sample of the first listings. Your normal Cardmarket tabs are left alone.
+The helper is a quiet background worker. BinderGem Scan queues a product URL; this Chrome profile claims one job at a time, loads it in a dedicated inactive tab, and saves a sample of the first listings. Your normal Cardmarket tabs are left alone.
 
 It does not bypass Cloudflare. Login or browser challenges pause collection and ask for attention in the popup.
 
@@ -72,7 +72,7 @@ Scheduling targets (Chrome may delay background work):
 
 1. Reload the unpacked extension
 2. Provision a helper credential and paste it in the popup
-3. Confirm the Scanapp server (local or staging)
+3. Confirm the BinderGem Scan server (local or staging)
 4. Click **Check connection**
 
 The old four-second poller and focus-stealing product tabs are gone.

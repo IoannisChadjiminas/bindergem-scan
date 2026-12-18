@@ -48,7 +48,7 @@ def norm(value: str) -> str:
 
 
 def get(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; ScanappImageRecovery/1.0)"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; BinderGemImageRecovery/1.0)"})
     with urllib.request.urlopen(request, timeout=30) as response:
         return response.read()
 

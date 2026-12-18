@@ -1,4 +1,4 @@
-"""Internal Cardmarket fallback. scanapp is the only caller."""
+"""Internal Cardmarket fallback. bindergem-scan is the only caller."""
 
 from __future__ import annotations
 

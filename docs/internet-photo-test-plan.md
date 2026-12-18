@@ -3,7 +3,7 @@
 **Goal:** collect **300–500 real-world photos** of Pokémon cards from public listing pages, label them, run each one through **the phone's own pipeline on a real iPhone**, and send it to **staging** exactly like an app scan. Then measure stage 1 / 1b, wrong answers and background-check disagreements at volume.
 
 **Repos:**
-- **ScanApp** (`~/WebstormProjects/scanapp`): the collection and labeling scripts in `api/scripts/photo_corpus/`, and the report.
+- **BinderGem Scan** (`~/WebstormProjects/bindergem-scan`): the collection and labeling scripts in `api/scripts/photo_corpus/`, and the report.
 - **PokeSingle** (`~/StudioProjects/PokeSingle`): the diagnostic harness gets a "send to staging" mode. It builds on draft PR #157 (`f8bd7f8`).
 
 **This is internal testing only.** Open PRs and don't merge them; nothing is published.
@@ -11,13 +11,13 @@
 ## Collection rules (must follow)
 
 The owner confirmed permission for eBay photos to be used in this internal evaluation corpus and chose the official Browse API after creating an eBay developer account. Use the API instead of scraping listing pages:
-- Use production Browse API search and the listing's primary image only. Credentials stay outside the repository in `~/.config/scanapp-photo-corpus/ebay.env` (mode 600); never print or commit them. Request only the client-credentials OAuth scope needed for Browse.
+- Use production Browse API search and the listing's primary image only. Credentials stay outside the repository in `~/.config/bindergem-scan-photo-corpus/ebay.env` (mode 600); never print or commit them. Request only the client-credentials OAuth scope needed for Browse.
 - **Slow and identifiable:** at most **1 request every 3–5 seconds per host**, a descriptive User-Agent with a contact address, and a daily cap (e.g. 500 search pages). Cache search responses after stripping all seller and unneeded fields; never refetch cached pages or already-collected item IDs.
 - **Photos stay private:** store them under `data/photo-corpus/` (gitignored) or a private bucket. **Never commit photos to git**, publish or redistribute them, and delete them when the experiment ends unless the owner decides otherwise.
 - **No personal data:** skip or blur photos with faces, names, addresses or handwriting beyond the card. Do not retain seller names or usernames.
 - If API access is denied or an endpoint blocks requests, stop collection and report the status; do not use scraping, proxying, or challenge bypasses as a fallback.
 
-## 1. Collect (ScanApp, `api/scripts/photo_corpus/collect.py`)
+## 1. Collect (BinderGem Scan, `api/scripts/photo_corpus/collect.py`)
 
 **Sources**, in order:
 1. **eBay Browse API:** primary listing photos plus listing titles. Searches like `pokemon card <set name>`, `psa 10 pokemon <set>`, `cgc pokemon`, `pokemon base set charizard 4/102`. Use `api/scripts/photo_corpus/collect.py`.
@@ -37,7 +37,7 @@ The owner confirmed permission for eBay photos to be used in this internal evalu
 
 **Save per photo:** the image (original bytes), source site, the page URL (kept privately for re-checks), the listing title, and the photo index within the listing. **Use only the main photo** of each listing (the front of the card), and skip back-of-card photos when the title or detection shows them.
 
-## 2. Label (ScanApp, `api/scripts/photo_corpus/label.py`)
+## 2. Label (BinderGem Scan, `api/scripts/photo_corpus/label.py`)
 
 1. **A first guess from the title:** parse the set name, card name and number from the title (e.g. `Charizard 4/102 Base Set Holo PSA 9`). Match it against the catalogue with the same rules as the server (set totals, duplicate IDs, the reprint groups from PR #67).
 2. **Run the full server pipeline** (local, read-only catalogue, no phone hints) on each photo. That gives a second opinion.
@@ -56,7 +56,7 @@ Extend the diagnostic harness from PR #157:
 - **Run in batches of about 50,** with pauses, so the staging queue stays healthy (`SCAN_WAIT_LIMIT=2`). Don't run while real testers are scanning.
 - **Android:** if a device is connected, run the same mode there too (no embedding unless B2 is approved).
 
-## 4. Report (ScanApp, `docs/experiments/internet-photo-test-<date>.md`)
+## 4. Report (BinderGem Scan, `docs/experiments/internet-photo-test-<date>.md`)
 
 Join the harness results with the labels and the staging logs (`stage0`, `stage1_check`, `scan_summary` lines for that `diagnostic_run`).
 
@@ -81,5 +81,5 @@ Join the harness results with the labels and the staging logs (`stage0`, `stage1
 - **Photos:** 300–500 collected under the rules above, with sources and any challenge pauses recorded.
 - **Labels:** at least 90% labeled (auto or reviewed).
 - **Phone harness:** the "send to staging" mode is in a PokeSingle PR, not merged.
-- **ScanApp:** the scripts and the report are in a PR, not merged, with **no photos in git**.
+- **BinderGem Scan:** the scripts and the report are in a PR, not merged, with **no photos in git**.
 - **Cleanup:** staging is restored to normal afterwards, with no config changes left behind.

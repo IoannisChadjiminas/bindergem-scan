@@ -1,6 +1,6 @@
 # Plan: stage 1 fixes from the first real iPhone scans (build 1.0.0+151)
 
-**Repo:** ScanApp (`~/WebstormProjects/scanapp`). Start a new branch from latest `origin/main`.
+**Repo:** BinderGem Scan (`~/WebstormProjects/bindergem-scan`). Start a new branch from latest `origin/main`.
 **Rules:**
 - **Every behaviour change goes behind a flag that's off in code** and on in staging only (`compose.dokploy.yaml`). Don't change production.
 - **The full API suite must pass.**

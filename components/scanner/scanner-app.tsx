@@ -20,7 +20,7 @@ import { LANGUAGE_CHOICES, languageLabel } from "@/lib/languages";
 
 type Stage = "idle" | "camera" | "crop" | "processing" | "result";
 
-const LANGUAGE_STORAGE_KEY = "scanapp.cardLanguage";
+const LANGUAGE_STORAGE_KEY = "bindergem-scan.cardLanguage";
 
 function coverageText(health: HealthResponse) {
   const coverage = health.coverage;
@@ -231,7 +231,7 @@ export function ScannerApp() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "scanapp-session.csv";
+    link.download = "bindergem-scan-session.csv";
     link.click();
     URL.revokeObjectURL(url);
   }

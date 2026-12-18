@@ -1,1 +1,1 @@
-"""Scanapp API package."""
+"""BinderGem Scan API package."""

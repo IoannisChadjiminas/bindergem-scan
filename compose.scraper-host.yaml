@@ -21,7 +21,7 @@ x-scraper: &scraper
   build:
     context: .
     dockerfile: docker/scraper.Dockerfile
-  image: scanapp-scraper:${SCRAPER_IMAGE_TAG:-local}
+  image: bindergem-scan-scraper:${SCRAPER_IMAGE_TAG:-local}
   restart: unless-stopped
   init: true
   shm_size: 1gb

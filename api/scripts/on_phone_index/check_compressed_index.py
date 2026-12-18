@@ -31,7 +31,7 @@ Photos and the index stay outside git. Only aggregate counts go to stdout; per-q
 to ``--out`` (keep that outside the repository).
 
     api/.venv/bin/python api/scripts/on_phone_index/check_compressed_index.py \\
-        --data-root <scanapp>/data --android-dir <copy of the Android uploads> \\
+        --data-root <bindergem-scan>/data --android-dir <copy of the Android uploads> \\
         --work <scratch dir> --out <scratch>/results.json
 """
 from __future__ import annotations
@@ -327,7 +327,7 @@ def gate(summary: dict) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--data-root', type=Path, required=True, help='the scanapp data folder (read only)')
+    parser.add_argument('--data-root', type=Path, required=True, help='the bindergem-scan data folder (read only)')
     parser.add_argument('--android-dir', type=Path, required=True,
                         help='folder with android_cases.json and images/ (the stored Android uploads, copied read only)')
     parser.add_argument('--work', type=Path, required=True, help='scratch folder for caches and index copies (not in git)')

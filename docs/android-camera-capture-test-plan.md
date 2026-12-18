@@ -49,7 +49,7 @@ Make it **release-safe:** compiled out of release builds, or behind a debug-only
 
 ## Step 3: report (agent)
 
-Write `docs/experiments/android-camera-capture-<date>.md` in **ScanApp** (aggregate counts only, no photos):
+Write `docs/experiments/android-camera-capture-<date>.md` in **BinderGem Scan** (aggregate counts only, no photos):
 - **Number-read rate and wrong rate by bucket** and by era. A wrong read must be reported with the card, the read and the raw candidates.
 - **Read rate against the number's pixel height:** a table of height bins (e.g. <10, 10–16, 16–24, 24–32, >32 px), so the threshold below which ML Kit fails is clear.
 - **The same measurements for the listing-photo panel,** so the two can be compared.
@@ -65,4 +65,4 @@ Write `docs/experiments/android-camera-capture-<date>.md` in **ScanApp** (aggreg
 
 - **The diagnostic is in a PokeSingle PR** (draft, not merged), with `flutter analyze` clean and the release build free of the diagnostic.
 - **At least 60 tagged captures** from the 10 cards.
-- **The report is in a ScanApp PR** (not merged), with the recommendation.
+- **The report is in a BinderGem Scan PR** (not merged), with the recommendation.

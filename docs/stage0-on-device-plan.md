@@ -4,7 +4,7 @@
 
 **Repos:**
 - **PokeSingle** (`~/StudioProjects/PokeSingle`): most of the work.
-- **ScanApp** (this repo): accepting and logging the new fields only.
+- **BinderGem Scan** (this repo): accepting and logging the new fields only.
 
 **Budget:** all phone work runs in parallel with JPEG encoding, inside **≤ 300 ms** after the still is ready. **The upload never waits past a deadline.** A late or unsure result is simply left out, and the scan works exactly as today.
 
@@ -72,7 +72,7 @@ Phase 0 already passed: `docs/experiments/ondevice-embedding-phase0-20261020.md`
   - NCHW layout
   - L2-normalise in code
 
-  Test it against the golden fixtures `data/latency/ondevice-embedding-20261020/ondevice_golden.npz` (in the ScanApp main checkout, not in git). The palettized model must reach **cosine ≥ 0.995** on each.
+  Test it against the golden fixtures `data/latency/ondevice-embedding-20261020/ondevice_golden.npz` (in the BinderGem Scan main checkout, not in git). The palettized model must reach **cosine ≥ 0.995** on each.
 - **What to embed:**
   - raw card: the **straightened card crop** from the quad
   - slab: the card window inside the slab (embedding only; keep sending the slab outline as `card_quad`)
@@ -82,7 +82,7 @@ Phase 0 already passed: `docs/experiments/ondevice-embedding-phase0-20261020.md`
 
 **Done when:** iOS sends `client_embedding` on at least 80% of raw-card scans (once the model is downloaded). The server logs whether the phone vector's top card equals the final answer.
 
-## 5. Server side for stage 0 (ScanApp, small)
+## 5. Server side for stage 0 (BinderGem Scan, small)
 
 - **Accept and log only. Every new field must stay off for answers:**
   - Merge the `client_embedding` parsing and validation from `claude/device-hints-13ebd5` (`api/app/recognition/client_embedding.py`, 1 KB, base64 float16, model id checked), but keep `CLIENT_EMBEDDING=off` for answers.

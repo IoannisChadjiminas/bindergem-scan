@@ -1,21 +1,21 @@
-# ScanApp and PokeSingle API on one production server
+# BinderGem Scan and bindergem-api on one production server
 
-Use one production host with two Dokploy Compose services: ScanApp and the
-PokeSingle API. Routine checks use dedicated production test accounts. Develop
+Use one production host with two Dokploy Compose services: BinderGem Scan and the
+bindergem-api. Routine checks use dedicated production test accounts. Develop
 experimental matching changes locally; a shared production scanner deploy affects
 every user. Keep public API hostnames distinct from any currently used staging
 routes until their cutover has been verified.
 
 ## Prepared source
 
-- ScanApp: select `compose.dokploy.production.yaml` only. It has production host
+- BinderGem Scan: select `compose.dokploy.production.yaml` only. It has production host
   paths, its own Compose-scoped persistent volumes, and no hardcoded Traefik domain.
   Add an HTTPS domain to service `web`, port `80`, in Dokploy. Suggested unused
   hostname for the first rollout: `scan-prod.bindergem.com`.
-- PokeSingle API: keep its own `compose.dokploy.production.yaml` service. Set
+- bindergem-api: keep its own `compose.dokploy.production.yaml` service. Set
   `SCAN_API_BASE_URL=https://scan-prod.bindergem.com/api/v1/`, including the final
   slash, after the new scanner route is healthy.
-- Set the same fresh `SCANAPP_SERVICE_TOKEN` in both services. This private token
+- Set the same fresh `SCAN_SERVICE_TOKEN` in both services. This private token
   authenticates `POST /api/v1/internal/portfolio/products`; no mobile client gets it.
   An absent token disables this route. A configured token shorter than 32 characters
   is rejected. Browser sessions and review credentials cannot authorize it.
@@ -29,7 +29,7 @@ routes until their cutover has been verified.
 
 Inspect the actual server's RAM, swap, free disk, and current service usage before
 building. The scanner's current Compose allowance is 3 GiB RAM plus up to 1 GiB
-swap; the PokeSingle API allowance is 768 MiB. Dokploy, Docker, Caddy and the OS
+swap; bindergem-api allowance is 768 MiB. Dokploy, Docker, Caddy and the OS
 need additional memory. A 2 GiB host cannot accommodate these limits safely.
 For consolidation, budget 8 GiB RAM, especially if enabling the optional scraper
 (another 1.5 GiB allowance). These are planning figures, not a measured load test.
@@ -53,21 +53,21 @@ queue is quiet so testing does not consume the serving capacity.
    both environments; no user holdings, results, or captures go in this connection.
    Existing validation requires read-only access and verified TLS. Put its
    `PLANETSCALE_DATABASE_URL` in root-owned mode-0600
-   `/etc/scanapp-production/planetscale.env`.
+   `/etc/bindergem-scan-production/planetscale.env`.
 2. Catalogue release: put the reviewed `PLANETSCALE_SCHEMA`, `PLANETSCALE_IMPORT_ID`
    and any required `ARTWORK_BUNDLE_DIR` / `REFERENCE_FEATURES_DIR` selectors in
-   `/etc/scanapp-production/catalogue-release.env`. Do not rely on the code's old
+   `/etc/bindergem-scan-production/catalogue-release.env`. Do not rely on the code's old
    default import. Both files are required for Compose to validate.
-3. Portfolio: issue a **separate ScanApp credential** on `bindergem-production/main`.
-   Set `PORTFOLIO_DATABASE_URL` in ScanApp's Dokploy environment. Do not reuse the
+3. Portfolio: issue a **separate BinderGem Scan credential** on `bindergem-production/main`.
+   Set `PORTFOLIO_DATABASE_URL` in BinderGem Scan's Dokploy environment. Do not reuse the
    API's runtime or migration role. Provision/review the scanner-owned
    `portfolio_products` table and optional price-history tables before launch;
    these are separate from the API's Drizzle migration ledger. The prepared
-   `docs/sql/scanapp-production.sql` creates the scanner tables/indexes and grants
+   `docs/sql/bindergem-scan-production.sql` creates the scanner tables/indexes and grants
    a pre-existing dedicated role access only to them. Review and apply it as a
    schema administrator against the named production DB, using a private libpq
    service definition rather than putting a connection URL into shell arguments:
-   `PGSERVICE=scanapp-production-admin psql -v ON_ERROR_STOP=1 -v scanapp_role=<role-name> -f docs/sql/scanapp-production.sql`.
+   `PGSERVICE=bindergem-scan-production-admin psql -v ON_ERROR_STOP=1 -v bindergem_scan_role=<role-name> -f docs/sql/bindergem-scan-production.sql`.
    The connector skips DDL when those objects exist, so the runtime role needs no
    CREATE or auth/user table access. Missing objects require administrator
    provisioning; do not solve that by granting broad privileges. Verify the role
@@ -80,11 +80,11 @@ queue is quiet so testing does not consume the serving capacity.
 The new shared service token is prepared in both local `.env-prod` files. The
 production portfolio URL is deliberately left for a dedicated scoped credential.
 
-From the ScanApp checkout, check local configuration without displaying secrets
+From the BinderGem Scan checkout, check local configuration without displaying secrets
 or contacting any database:
 
 ```sh
-.venv/bin/python scripts/check-production.py --api-env-file ../pokesingle-api/.env-prod
+.venv/bin/python scripts/check-production.py --api-env-file ../bindergem-api/.env-prod
 ```
 
 On the production host, add `--host-files` after provisioning the catalogue files.
@@ -101,7 +101,7 @@ sessions, user portfolios, scan results, review photos, helper credentials, queu
 and budgets. Verify model and catalogue checksums on the destination.
 
 Do not run the existing `offload-to-staging.sh` for production. The legacy
-`offload-apply.sh` auto-discovers a ScanApp container and restarts it; it is unsafe
+`offload-apply.sh` auto-discovers a BinderGem Scan container and restarts it; it is unsafe
 for a host with multiple deployments unless an exact target is supplied and the
 bundle has been reviewed. Provision production artifacts before the first healthy
 start; the runtime does not download a complete model set on demand.
@@ -116,17 +116,17 @@ volume; never expose its database/files through the web service.
 
 1. Record the current staging release, artifact manifest, volumes and backups.
    Measure host capacity and resolve the server resize before production builds.
-2. Review and publish the prepared ScanApp branch. Authorize Dokploy to read the
-   ScanApp repository (the existing GitHub App was limited to `pokesingle-api`).
+2. Review and publish the prepared BinderGem Scan branch. Authorize Dokploy to read the
+   BinderGem Scan repository (the existing GitHub App was limited to `bindergem-api`).
 3. Provision the production DB roles/schema, release files and model/reference
-   artifacts. Create the ScanApp production Compose service, paste its own env,
+   artifacts. Create the BinderGem Scan production Compose service, paste its own env,
    attach DNS/HTTPS for `web:80`, and deploy with one API worker.
 4. Check `/api/v1/health`: catalogue backend/import and model readiness must match
    the reviewed release. Test scan/search with non-private test images.
 5. Verify the internal route rejects no/wrong bearer credentials; register a
    dedicated test owner, retry its snapshot, then send an empty snapshot and verify
    removal. Confirm other owners and browser sessions remain unchanged. Verify
-   the real production portfolio database uses a dedicated ScanApp role.
+   the real production portfolio database uses a dedicated BinderGem Scan role.
 6. Update the product API's `SCAN_API_BASE_URL` to the new HTTPS base and the same
    service token, then deploy/restart it. Test member sync, account-cleanup jobs,
    price batch and opportunity lookups with dedicated test accounts. Observe job
@@ -148,7 +148,7 @@ The service endpoint tests cover denied credentials, disabled configuration,
 malformed input, independent owners, browser-session isolation, idempotent cleanup
 and rollback. Optional real PostgreSQL tests also exercise the transaction lock,
 failed replacements, and a runtime role without schema CREATE or auth-table access.
-They accept only `SCANAPP_TEST_DATABASE_URL` pointing at a disposable loopback
+They accept only `SCAN_TEST_DATABASE_URL` pointing at a disposable loopback
 database whose name ends in `_test`; they never load production credentials.
 Run them with the API pytest configuration, for example:
 

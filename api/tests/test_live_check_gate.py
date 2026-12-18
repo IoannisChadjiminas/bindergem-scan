@@ -189,7 +189,7 @@ def test_a_live_parse_of_a_foreign_url_is_400_before_any_claim(app, gate):
 def _client(handler):
     settings = get_settings().model_copy(update={
         'product_api_url': 'https://product.example',
-        'scanapp_service_token': SecretStr('t' * 40),
+        'scan_service_token': SecretStr('t' * 40),
     })
     return SubscriptionClient(settings, client=httpx.Client(transport=httpx.MockTransport(handler)))
 

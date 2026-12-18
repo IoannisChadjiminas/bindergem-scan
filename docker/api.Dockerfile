@@ -33,7 +33,7 @@ COPY api/scripts/mirror_card_images.py /app/scripts/mirror_card_images.py
 # the catalogue. Missing runtime helpers must fail the build, not live startup.
 RUN python -c "from app.main import app; from app.recognition.stamp_printing import _template; _template(); assert callable(app)"
 
-RUN mkdir -p /data /tmp/scanapp
+RUN mkdir -p /data /tmp/bindergem-scan
 
 EXPOSE 8000
 

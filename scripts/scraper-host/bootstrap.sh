@@ -4,7 +4,7 @@
 # Set SKIP_UFW=1 to leave the host firewall alone.
 set -euo pipefail
 
-REMOTE_DIR="${REMOTE_DIR:-/opt/scanapp-scraper}"
+REMOTE_DIR="${REMOTE_DIR:-/opt/bindergem-scan-scraper}"
 MIN_MEM_MB="${MIN_MEM_MB:-7500}"
 
 if [[ "$(id -u)" != "0" ]]; then

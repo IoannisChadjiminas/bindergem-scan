@@ -68,7 +68,7 @@ def load_cloud_catalogue(settings: Settings, local: sqlite3.Connection) -> Artif
         parts = urlsplit(url)
         if parts.scheme not in {"postgres", "postgresql"} or not parts.hostname or not parts.hostname.endswith(".psdb.cloud"):
             raise ArtifactError("A PlanetScale PostgreSQL connection URL is required")
-        pg = psycopg.connect(url, port=6432, sslmode="verify-full", sslrootcert=certifi.where(), connect_timeout=15, autocommit=True, prepare_threshold=None, application_name="scanapp-staging-catalogue")
+        pg = psycopg.connect(url, port=6432, sslmode="verify-full", sslrootcert=certifi.where(), connect_timeout=15, autocommit=True, prepare_threshold=None, application_name="bindergem-scan-staging-catalogue")
         with pg, pg.transaction():
             pg.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
             pg.execute("SET LOCAL statement_timeout='50s'")

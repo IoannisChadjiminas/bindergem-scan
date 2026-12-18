@@ -875,7 +875,7 @@ def ja_names_for_english_title(title: str) -> frozenset[str]:
     names: frozenset[str] = frozenset()
     url = f"https://pokeapi.co/api/v2/pokemon-species/{slug}"
     try:
-        request = urllib.request.Request(url, headers={"User-Agent": "scanapp-catalogue/1.0"})
+        request = urllib.request.Request(url, headers={"User-Agent": "bindergem-scan-catalogue/1.0"})
         with urllib.request.urlopen(request, timeout=12) as response:
             payload = json.loads(response.read().decode("utf-8"))
         names = frozenset(

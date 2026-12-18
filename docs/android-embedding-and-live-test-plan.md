@@ -1,6 +1,6 @@
 # Android embedding with speed guard, live-camera test and blur fixes
 
-Date: 2026-10-25. Covers master plan steps 2 and 3 (workstreams A1, A5, A3). Repos: PokeSingle (Flutter app, `~/StudioProjects/PokeSingle`) and ScanApp (server, `~/WebstormProjects/scanapp`).
+Date: 2026-10-25. Covers master plan steps 2 and 3 (workstreams A1, A5, A3). Repos: PokeSingle (Flutter app, `~/StudioProjects/PokeSingle`) and BinderGem Scan (server, `~/WebstormProjects/bindergem-scan`).
 
 **Rules:** no wrong card accepted automatically (0 wrong early answers, 0 background-check disagreements). Every behavior change sits behind its own switch, default off until measured. Open PRs, do not merge. No store publishing. Photos and OCR text never in git. Never print or copy secrets. Start work from latest `main` in a worktree.
 
