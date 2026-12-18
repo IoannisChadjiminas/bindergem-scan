@@ -49,7 +49,7 @@ queue is quiet so testing does not consume the serving capacity.
 ## Databases and private files
 
 1. Catalogue: use a dedicated **read-only** production role on the curated catalogue
-   database `pokesingle-db/main`. A shared immutable public-card snapshot can serve
+   database `bindergem-catalogue/main`. A shared immutable public-card snapshot can serve
    both environments; no user holdings, results, or captures go in this connection.
    Existing validation requires read-only access and verified TLS. Put its
    `PLANETSCALE_DATABASE_URL` in root-owned mode-0600
@@ -58,7 +58,7 @@ queue is quiet so testing does not consume the serving capacity.
    and any required `ARTWORK_BUNDLE_DIR` / `REFERENCE_FEATURES_DIR` selectors in
    `/etc/scanapp-production/catalogue-release.env`. Do not rely on the code's old
    default import. Both files are required for Compose to validate.
-3. Portfolio: issue a **separate ScanApp credential** on `pokesingle-product-prod/main`.
+3. Portfolio: issue a **separate ScanApp credential** on `bindergem-production/main`.
    Set `PORTFOLIO_DATABASE_URL` in ScanApp's Dokploy environment. Do not reuse the
    API's runtime or migration role. Provision/review the scanner-owned
    `portfolio_products` table and optional price-history tables before launch;

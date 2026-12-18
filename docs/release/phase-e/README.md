@@ -56,7 +56,7 @@ the owner's.
 
 1. The deployment's code is at the released commit, and that commit's defaults include all 20
    flags (`api/tests/test_five_flag_defaults.py`, `api/tests/test_footer_evidence.py`).
-2. (script) `<CONFIG_DIR>/planetscale.env` exists: a read role on `pokesingle-db` for the schema
+2. (script) `<CONFIG_DIR>/planetscale.env` exists: a read role on `bindergem-catalogue` for the schema
    above. The role must not expire; staging's replay roles do.
 3. (script) The compose file is present in the code directory.
 4. (script) The data volume exists and holds the two artifact directories and `models`.

@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     health_vector_coverage: bool = False
     catalogue_backend: str = "sqlite"
     planetscale_database_url: SecretStr = SecretStr("")
-    # Writable portfolio store: PlanetScale database pokesingle-product.
+    # Writable portfolio store: PlanetScale database bindergem-staging (bindergem-production in production).
     # Empty keeps holdings in the local catalogue file for tests.
     portfolio_database_url: SecretStr = SecretStr("")
     # Server-to-server portfolio registration; never supplied to mobile clients.

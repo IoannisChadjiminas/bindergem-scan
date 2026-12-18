@@ -1,5 +1,17 @@
 # Staging catalogue source
 
+## Catalogue moved to `bindergem-catalogue` — 2026-12-18
+
+PlanetScale cannot rename a database, so the catalogue was copied from `pokesingle-db` into the new
+`bindergem-catalogue` (Postgres 18, PS-5, eu-central). Only the live schema
+`pokesingle_completion_20261130_merge1` (import `PS-CATALOGUE-EN-JA-MERGE1-20261130`, 400 MB) was copied;
+the ~190 older import schemas (63 GB) stay in `pokesingle-db` until it is deleted. `vector` 0.8.5 was created
+in `public` first. Row counts of all nine tables, the manifest, a hash of every card row and of every card
+embedding, and the 13 indexes match the source. Schema names keep their `pokesingle_` prefix; a new import
+may use `bindergem_`. The portfolio stores moved the same way: `pokesingle-product` to `bindergem-staging`,
+`pokesingle-product-prod` to `bindergem-production`. Inside every PlanetScale cluster the database is
+named `postgres`; a role's username ends in its branch ID, which is what production checks pin.
+
 ## MEP 120 and MEP 111-117 V2 products linked at load — 2026-12-01
 
 `en:mep-120` Celebratory Fanfare had no Cardmarket product and an address Cardmarket no longer has
@@ -244,7 +256,7 @@ The existing Dokploy Scanapp service uses `compose.dokploy.yaml`. Its API defaul
 to `CATALOGUE_BACKEND=planetscale`; other Compose files and local development still
 default to SQLite. Only the API receives database credentials, never the web build.
 
-Create a dedicated `pokesingle-staging` user-defined role on `pokesingle-db/main`
+Create a dedicated `bindergem-scanapp-staging` user-defined role on `bindergem-catalogue/main`
 with **only** `pg_read_all_data`. The loader rejects admin/write roles and requires
 hostname-verified TLS. Save `PLANETSCALE_DATABASE_URL=<connection URL>` in a
 root-owned mode-0600 file on the staging host:
