@@ -1,7 +1,7 @@
 # Build plan: stage 1 early exit (app + server)
 
 **Repos:**
-- **PokeSingle** (`~/StudioProjects/PokeSingle`): parts A, B and B2.
+- **bindergem-app** (`~/StudioProjects/bindergem-app`): parts A, B and B2.
 - **BinderGem Scan** (`~/WebstormProjects/bindergem-scan`): part C.
 
 **Background:** `docs/stage0-on-device-plan.md` and `docs/experiments/stage0-simulation-20261021.md`, rounds 1–3 on PR #65 (branch `cursor/stage0-simulation`). The simulation's stage 1 gate answered **40 of 157 photos (25.5%) with 0 wrong answers**. The search plus lookup costs about **2 ms**, against about 5–9 s for the full pipeline.

@@ -2,7 +2,7 @@
 
 Goal: a user who opens or scans a card sees a price as soon as one exists, sees a clear state while a new one is read, and never waits on a scraper that has stopped answering. The scraper must recover on its own from a hung browser, and two scraper containers must share the work without fighting over one browser or one proxy address.
 
-Scope: the scraper service (`scraper/`), the bindergem-scan API (`api/app/`), and the PokeSingle app (`~/StudioProjects/PokeSingle/lib/`). The existing behaviour is described in [daily-portfolio-prices.md](./daily-portfolio-prices.md). This plan changes what is listed here and keeps the rest.
+Scope: the scraper service (`scraper/`), the bindergem-scan API (`api/app/`), and the bindergem-app app (`~/StudioProjects/bindergem-app/lib/`). The existing behaviour is described in [daily-portfolio-prices.md](./daily-portfolio-prices.md). This plan changes what is listed here and keeps the rest.
 
 ## The case this prevents
 
@@ -298,7 +298,7 @@ Each Chrome needs about one vCPU while it solves a Cloudflare check. The photo r
 
 ## Part 4: the app
 
-Files are under `~/StudioProjects/PokeSingle/lib/`.
+Files are under `~/StudioProjects/bindergem-app/lib/`.
 
 1. **Stored price first.** `features/catalogue/price_panel.dart` shows `_snapshot` prices whenever they exist, at any `freshness`. The skeleton is shown only when there are no prices. While a read runs, use the existing `LinearProgressIndicator` under the price instead of replacing it.
 2. **Wait as long as the server's deadline.** Replace the fixed `AppConfig.pricePollLimit` (60 s) with the job's `deadline_at` plus `SCRAPER_ATTEMPT_SECONDS`. Prefer the SSE stream `cardmarket/prices/events` (`data/api_client.dart`). Fall back to 3-second polling only when the stream fails.

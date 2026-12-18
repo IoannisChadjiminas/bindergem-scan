@@ -3,7 +3,7 @@
 **Goal:** every scan (camera and gallery) reaches the server with the phone's own evidence, so the server can stop early (stage 1) when that evidence agrees. Stage 0 only **collects and sends**. Stage 0 changes no server answers.
 
 **Repos:**
-- **PokeSingle** (`~/StudioProjects/PokeSingle`): most of the work.
+- **bindergem-app** (`~/StudioProjects/bindergem-app`): most of the work.
 - **BinderGem Scan** (this repo): accepting and logging the new fields only.
 
 **Budget:** all phone work runs in parallel with JPEG encoding, inside **≤ 300 ms** after the still is ready. **The upload never waits past a deadline.** A late or unsure result is simply left out, and the scan works exactly as today.
