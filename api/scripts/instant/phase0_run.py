@@ -6,7 +6,7 @@ indexes, embeds the frozen A55 panel (phone-style crops, with jitter frames), th
 numbers to a JSON file. Index binaries and per-frame vectors stay in --scratch.
 
 Usage (see README.md):
-    python api/scripts/instant/phase0_run.py --data-root <scanapp/data> --scratch <dir> --out-json <path>
+    python api/scripts/instant/phase0_run.py --data-root <bindergem-scan/data> --scratch <dir> --out-json <path>
 """
 from __future__ import annotations
 
@@ -394,7 +394,7 @@ def run(args: argparse.Namespace) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--data-root", type=Path, required=True, help="the scanapp data/ directory")
+    parser.add_argument("--data-root", type=Path, required=True, help="the bindergem-scan data/ directory")
     parser.add_argument("--scratch", type=Path, required=True, help="where index binaries and frame vectors go (not git)")
     parser.add_argument("--out-json", type=Path, default=REPO_ROOT / "docs/experiments/instant-recognition-phase0-20261025.json")
     args = parser.parse_args(argv)

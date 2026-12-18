@@ -63,7 +63,7 @@ for user captures and is not involved.
 
 ## Configuration
 
-Environment on the ScanApp API service (see `.env.example`, both Dokploy
+Environment on the BinderGem Scan API service (see `.env.example`, both Dokploy
 compose files pass them through):
 
 | Variable | Used by | Meaning |

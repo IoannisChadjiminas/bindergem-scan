@@ -9,7 +9,7 @@ from app.db import connect, init_catalog
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Provision or revoke the Scanapp Cardmarket helper credential."
+        description="Provision or revoke the BinderGem Scan Cardmarket helper credential."
     )
     parser.add_argument("--revoke", metavar="HELPER_ID", help="Revoke an existing helper credential")
     parser.add_argument("--helper-id", help="Reuse a helper id when rotating a token")
@@ -24,7 +24,7 @@ def main() -> None:
     helper_id, token = issue_helper_credential(conn, args.helper_id)
     print(f"helper_id={helper_id}")
     print(f"token={token}")
-    print("Enter the token once in the Scanapp Cardmarket helper popup. It will not be shown again.")
+    print("Enter the token once in the BinderGem Scan Cardmarket helper popup. It will not be shown again.")
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/Users/ioannischadjiminas/WebstormProjects/scanapp/api/scripts/ja_set_recovery")
+sys.path.insert(0, "/Users/ioannischadjiminas/WebstormProjects/bindergem-scan/api/scripts/ja_set_recovery")
 from prepare_sql import TABLES, connect, jlit, lit, token  # noqa: E402
 
 PARENT = "pokesingle_completion_20261127_rar1"
@@ -83,7 +83,7 @@ END $acl$;""")
         "change": "285 English rarities filled: 35 from TCGdex, 214 reprints and alternates from their original card "
                   "(name and number matched; alternates also agree with pokemontcg.io), 28 Unseen Forces Unown from the printed "
                   "star. The 5 Ultra Rare cards' reference features rebuilt with the full-art box.",
-        "rollback": "scanapp docs/catalogue-english-rarity-20261127.md", "md5_before": digest["md5"], "md5_after": cards_md5,
+        "rollback": "bindergem-scan docs/catalogue-english-rarity-20261127.md", "md5_before": digest["md5"], "md5_after": cards_md5,
     }
     patch = {
         "parent_schema": PARENT, "parent_import_id": PARENT_IMPORT,

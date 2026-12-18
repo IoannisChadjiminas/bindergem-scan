@@ -60,7 +60,7 @@ def connect_portfolio(url: str):
         connect_timeout=15,
         autocommit=False,
         prepare_threshold=None,
-        application_name="scanapp-portfolio",
+        application_name="bindergem-scan-portfolio",
         row_factory=dict_row,
     )
     try:

@@ -2,7 +2,7 @@
 
 **Repos:**
 - **PokeSingle** (`~/StudioProjects/PokeSingle`): Android text, corners, model ID.
-- **ScanApp** (`~/WebstormProjects/scanapp`): only the analysis scripts and the report. **No server recognition changes** unless step 1 proves a server-side cause.
+- **BinderGem Scan** (`~/WebstormProjects/bindergem-scan`): only the analysis scripts and the report. **No server recognition changes** unless step 1 proves a server-side cause.
 
 **Device:** Galaxy A55, plus one older Android phone for the final check.
 
@@ -35,7 +35,7 @@ Data is in `data/latency/android-recognition-parity-20261023/`:
 
 ## Step 1: error analysis against the labels (no code changes)
 
-Script: `api/scripts/android_fastpath_analysis.py` (ScanApp). For every photo, compare the Android phone outputs with **the label** (`expected_card_ids` → the catalogue's name, collector number, printed number and set total).
+Script: `api/scripts/android_fastpath_analysis.py` (BinderGem Scan). For every photo, compare the Android phone outputs with **the label** (`expected_card_ids` → the catalogue's name, collector number, printed number and set total).
 
 **Classify each non-answered photo:**
 
@@ -114,4 +114,4 @@ Android sent `2ddf6ec79e37/coreml-pal8`, the iOS ID. Change it to **`2ddf6ec79e3
 - **The panel is at ≥ 50/157 early answers with 0 wrong**, and the holdout confirms it.
 - **Timing budgets are met** on the A55 and the older phone.
 - **The Android model ID is separate.**
-- **PRs are open** in PokeSingle (app) and ScanApp (analysis and report), not merged.
+- **PRs are open** in PokeSingle (app) and BinderGem Scan (analysis and report), not merged.

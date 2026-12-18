@@ -20,13 +20,13 @@ from app.routes.internal import router
 
 @pytest.fixture
 def pg_service(monkeypatch):
-    url = os.environ.get("SCANAPP_TEST_DATABASE_URL")
+    url = os.environ.get("SCAN_TEST_DATABASE_URL")
     if not url:
-        pytest.skip("Set SCANAPP_TEST_DATABASE_URL to a disposable loopback *_test DB")
+        pytest.skip("Set SCAN_TEST_DATABASE_URL to a disposable loopback *_test DB")
     parts = urlsplit(url)
     if parts.hostname not in {"127.0.0.1", "localhost", "::1"} or not parts.path.endswith("_test"):
         raise RuntimeError("Refusing a non-local or non-test database")
-    schema = "scanapp_test_" + uuid4().hex
+    schema = "bindergem_scan_test_" + uuid4().hex
     admin = psycopg.connect(url, autocommit=True, row_factory=dict_row)
     admin.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
 
@@ -43,7 +43,7 @@ def pg_service(monkeypatch):
         monkeypatch.setattr("app.routes.internal.connect_portfolio", connect)
         app = FastAPI()
         token = "local-integration-test-only-" + "x" * 32
-        app.state.settings = Settings(_env_file=None, scanapp_service_token=token,
+        app.state.settings = Settings(_env_file=None, scan_service_token=token,
                                       portfolio_database_url=url)
         app.include_router(router, prefix="/api/v1")
         with TestClient(app, raise_server_exceptions=False) as client:
@@ -107,7 +107,7 @@ def test_preprovisioned_schema_supports_a_runtime_role_without_create_or_auth_ac
     from app.price_history import ensure_schema
 
     service = pg_service
-    role = "scanapp_runtime_" + uuid4().hex
+    role = "bindergem_scan_runtime_" + uuid4().hex
     service.admin.execute(sql.SQL("CREATE ROLE {}").format(sql.Identifier(role)))
     try:
         with service.connect("") as conn:

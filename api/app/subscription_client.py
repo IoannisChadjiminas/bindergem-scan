@@ -23,7 +23,7 @@ class PermitRefused(Exception):
 class SubscriptionClient:
     def __init__(self, settings: Settings, *, client: httpx.Client | None = None):
         self.base = settings.product_api_url.rstrip('/')
-        self.token = settings.scanapp_service_token.get_secret_value()
+        self.token = settings.scan_service_token.get_secret_value()
         self.client = client
         parsed = urlsplit(self.base)
         if (parsed.scheme not in {'http', 'https'} or not parsed.hostname or parsed.username

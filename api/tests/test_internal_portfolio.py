@@ -33,7 +33,7 @@ def service(tmp_path, monkeypatch):
     monkeypatch.setattr("app.routes.internal.connect_portfolio", connect)
     app = FastAPI()
     app.state.settings = Settings(
-        _env_file=None, scanapp_service_token=TOKEN,
+        _env_file=None, scan_service_token=TOKEN,
         portfolio_database_url="postgresql://test.invalid/unused",
     )
     app.include_router(router, prefix="/api/v1")
@@ -63,11 +63,11 @@ def test_service_requires_dedicated_bearer_token(service, headers):
 def test_disabled_weak_or_missing_storage_fails_closed(service):
     from pydantic import SecretStr
 
-    service.settings.scanapp_service_token = SecretStr("")
+    service.settings.scan_service_token = SecretStr("")
     assert service.client.post(ENDPOINT, json=snapshot(), headers=AUTH).status_code == 404
-    service.settings.scanapp_service_token = SecretStr("short")
+    service.settings.scan_service_token = SecretStr("short")
     assert service.client.post(ENDPOINT, json=snapshot(), headers=AUTH).status_code == 503
-    service.settings.scanapp_service_token = SecretStr(TOKEN)
+    service.settings.scan_service_token = SecretStr(TOKEN)
     service.settings.portfolio_database_url = SecretStr("")
     assert service.client.post(ENDPOINT, json=snapshot(), headers=AUTH).status_code == 503
 

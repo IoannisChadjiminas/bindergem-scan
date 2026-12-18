@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div className="mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-6">
       <header className="mb-6">
-        <p className="text-sm font-medium text-muted-foreground">Scanapp experiment</p>
+        <p className="text-sm font-medium text-muted-foreground">BinderGem Scan experiment</p>
         <h1 className="font-heading text-2xl font-semibold tracking-tight">
           Identify a Pokémon card
         </h1>

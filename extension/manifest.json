@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Scanapp Cardmarket helper",
+  "name": "BinderGem Scan Cardmarket helper",
   "version": "0.2.48",
-  "description": "Quiet background helper that fetches Cardmarket listings for Scanapp, one card at a time.",
+  "description": "Quiet background helper that fetches Cardmarket listings for BinderGem Scan, one card at a time.",
   "action": {
-    "default_title": "Scanapp Cardmarket helper",
+    "default_title": "BinderGem Scan Cardmarket helper",
     "default_popup": "popup.html"
   },
   "permissions": ["alarms", "offscreen", "scripting", "storage", "tabs"],

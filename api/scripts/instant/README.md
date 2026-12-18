@@ -27,7 +27,7 @@ a scratch folder, not to git.
 
 ```bash
 python api/scripts/instant/phase0_run.py \
-  --data-root /path/to/scanapp/data \
+  --data-root /path/to/bindergem-scan/data \
   --scratch /path/to/scratch/phase0 \
   --out-json docs/experiments/instant-recognition-phase0-20261025.json
 ```

@@ -268,10 +268,10 @@ export function createWorker({
         detail = detail.map((item) => item?.msg || JSON.stringify(item)).join("; ");
       }
       if (response.status === 404 && String(path).includes("expansion-import")) {
-        detail = `This Scanapp server (${apiBase}) does not have set import yet. Switch the helper to Local Docker.`;
+        detail = `This BinderGem Scan server (${apiBase}) does not have set import yet. Switch the helper to Local Docker.`;
       }
       if (response.status === 404 && String(path).includes("unmatched-products")) {
-        detail = `This Scanapp server (${apiBase}) does not list unmatched Cardmarket URLs yet. Switch the helper to Local Docker.`;
+        detail = `This BinderGem Scan server (${apiBase}) does not list unmatched Cardmarket URLs yet. Switch the helper to Local Docker.`;
       }
       const error = new Error(detail);
       error.code = response.status === 409 ? "claim" : "http";
@@ -1405,7 +1405,7 @@ export function createWorker({
       await fetchImpl(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
         method: "POST",
         headers: {
-          Title: "Scanapp Cardmarket",
+          Title: "BinderGem Scan Cardmarket",
           Priority: "high",
           Tags: "warning",
         },
@@ -2173,7 +2173,7 @@ export function createWorker({
       return snapshot();
     }
     if (message?.type === "notify-test") {
-      await notifyPhone("Test ping from Scanapp helper. Cloudflare alerts will look like this.");
+      await notifyPhone("Test ping from BinderGem Scan helper. Cloudflare alerts will look like this.");
       return snapshot();
     }
     if (message?.type === "map-url") {

@@ -1,11 +1,11 @@
 """Compare scans by the switches that were on, from server logs.
 
-Reads `scan.diagnostics` log lines (for example `docker logs scanapp-api`)
+Reads `scan.diagnostics` log lines (for example `docker logs bindergem-scan-api`)
 and prints one block per `flags` combination: scan count, median and p90 per
 stage, status mix, what users did with the result, quick-first-result timing,
 and the phone's own stage times joined through the server scan id.
 
-    docker logs --since 24h scanapp-api 2>&1 | python scripts/scan_report.py
+    docker logs --since 24h bindergem-scan-api 2>&1 | python scripts/scan_report.py
     python scripts/scan_report.py api.log --json report.json
     python scripts/scan_report.py api.log --by platform,capture
 """

@@ -5,7 +5,7 @@ persistent profile. No staging scraper, proxy or staging credentials are used.
 
 ## Start
 
-From the `scanapp` repository root:
+From the `bindergem-scan` repository root:
 
 ```bash
 ./scripts/setup-local-scraper.sh

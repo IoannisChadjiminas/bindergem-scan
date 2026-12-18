@@ -1,8 +1,8 @@
-# Catalogue builder (not the Scanapp app)
+# Catalogue builder (not the BinderGem Scan app)
 
 Downloads TCGdex scans, builds DINOv2 vectors, stores CDN image URLs, copies extra-card photos, and packs a staging bundle. Run this **once**, then again only when you add a set or extra.
 
-The live app (`docker compose up`) never does this. Cardmarket **price fetch** stays in the Chrome helper. Product **URLs** are written locally by this tool (from helper maps and set-page dumps on the shared `scanapp-data` volume), then shipped with `./scripts/offload-local.sh`.
+The live app (`docker compose up`) never does this. Cardmarket **price fetch** stays in the Chrome helper. Product **URLs** are written locally by this tool (from helper maps and set-page dumps on the shared `bindergem-scan-data` volume), then shipped with `./scripts/offload-local.sh`.
 
 ## First catalogue (or full rebuild)
 
@@ -96,7 +96,7 @@ docker compose restart api
 ./scripts/offload-local.sh
 ```
 
-Then copy `exports/scanapp-index.tar` to the server and apply (see the script output). Official set webps are not in the tar; thumbnails use TCGdex URLs. Extra-card photos, Cardmarket maps, and stored set-list URLs are included.
+Then copy `exports/bindergem-scan-index.tar` to the server and apply (see the script output). Official set webps are not in the tar; thumbnails use TCGdex URLs. Extra-card photos, Cardmarket maps, and stored set-list URLs are included.
 
 End-to-end from this machine (SSH host `auctaro-staging`):
 

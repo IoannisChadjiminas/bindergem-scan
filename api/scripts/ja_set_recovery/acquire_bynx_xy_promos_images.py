@@ -21,7 +21,7 @@ OUTPUT = REVIEW / "bynx-ja-ref-703-xy-promos-image-acquisition-20261030.json"
 
 def get(url: str, referer: str) -> bytes:
     request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; ScanappImageRecovery/1.0)",
+        "User-Agent": "Mozilla/5.0 (compatible; BinderGemImageRecovery/1.0)",
         "Referer": referer,
     })
     with urllib.request.urlopen(request, timeout=30) as response:

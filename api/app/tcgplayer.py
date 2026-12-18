@@ -32,7 +32,7 @@ CATEGORIES = (3, 85)
 JAPAN = 85
 # Raised when the stored data gains something: an older store is imported again.
 STORE_VERSION = "3"
-USER_AGENT = "scanapp-prices/1.0"
+USER_AGENT = "bindergem-scan-prices/1.0"
 
 # Which printing's price a copy takes, most wanted first.
 _PLAIN = ("Normal", "Holofoil", "Unlimited", "Unlimited Holofoil")

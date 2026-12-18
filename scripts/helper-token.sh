@@ -10,9 +10,9 @@ case "$target" in
   staging)
     ssh -o BatchMode=yes "${STAGING_SSH:-auctaro-staging}" bash -s <<'EOF'
 set -euo pipefail
-c=$(docker ps --format '{{.Names}}' | grep -E 'scanapp.*-api-1$' | head -n 1 || true)
+c=$(docker ps --format '{{.Names}}' | grep -E 'bindergem-scan.*-api-1$' | head -n 1 || true)
 if [ -z "$c" ]; then
-  echo "No Scanapp API container on staging" >&2
+  echo "No BinderGem Scan API container on staging" >&2
   exit 1
 fi
 docker exec "$c" python -m app.helper_credential

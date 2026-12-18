@@ -21,7 +21,7 @@ under "Switch".
 
 The artifact manifest (sha256 of every file under the two artifact directories and `models`,
 112,478 lines, paths relative to the data volume) is too large for git. It is on the staging host
-at `/etc/scanapp-staging/release-manifests/phase-e-20261110.sha256`; its own sha256 is
+at `/etc/bindergem-scan-staging/release-manifests/phase-e-20261110.sha256`; its own sha256 is
 `c8a6ed5d949aa16205a6eb1be4af5576fcfda8b9e55931c7b9d338f6ce1e2d51`. Copy it to the target host
 with the artifacts and pass it as `MANIFEST`.
 
@@ -31,7 +31,7 @@ Run on the host that runs the deployment, from a checkout of this repository at 
 commit:
 
 ```bash
-RELEASE_FILE=docs/release/phase-e/catalogue-release.env RELEASE_NAME=phase-e-20261110 PROJECT=<compose project> MANIFEST=/etc/scanapp-production/release-manifests/phase-e-20261110.sha256 scripts/catalogue-release-switch.sh apply
+RELEASE_FILE=docs/release/phase-e/catalogue-release.env RELEASE_NAME=phase-e-20261110 PROJECT=<compose project> MANIFEST=/etc/bindergem-scan-production/release-manifests/phase-e-20261110.sha256 scripts/catalogue-release-switch.sh apply
 ```
 
 `apply` saves the release in use, writes the rollback file, checks the host (preflight), installs
@@ -63,7 +63,7 @@ the owner's.
 5. (script, with `MANIFEST`) Every artifact file matches the manifest.
 6. (script) Memory: 3,072 MB available for a first start, the API container's limit in the
    compose file.
-7. Production only: `PORTFOLIO_DATABASE_URL` and `SCANAPP_SERVICE_TOKEN` are set in Dokploy;
+7. Production only: `PORTFOLIO_DATABASE_URL` and `SCAN_SERVICE_TOKEN` are set in Dokploy;
    `docs/production-single-server.md` lists the rest of the provisioning.
 8. The phone index the app downloads is the version above, or `CARD_INDEX_PUBLISH` stays `false`
    (production's default) until it is.
@@ -75,13 +75,13 @@ the owner's.
 
 ## Staging and production configuration
 
-Production is not provisioned (`auctaro-prod` has no `/etc/scanapp-production`). The release file
+Production is not provisioned (`auctaro-prod` has no `/etc/bindergem-scan-production`). The release file
 is the same on both; the differences are in the compose files:
 
 | Setting (compose default) | Staging (`compose.dokploy.yaml`) | Production (`compose.dokploy.production.yaml`) |
 | --- | --- | --- |
-| Config directory | `/etc/scanapp-staging` | `/etc/scanapp-production` |
-| `PORTFOLIO_DATABASE_URL`, `SCANAPP_SERVICE_TOKEN` | optional | required, deployment fails without them |
+| Config directory | `/etc/bindergem-scan-staging` | `/etc/bindergem-scan-production` |
+| `PORTFOLIO_DATABASE_URL`, `SCAN_SERVICE_TOKEN` | optional | required, deployment fails without them |
 | `APP_SLAB_DETECTION` | `false` | `true` |
 | `GRADING_REQUIRES_CLIENT_HINT` | `false` | `true` |
 | `CARD_INDEX_PUBLISH` | `true` | `false` |

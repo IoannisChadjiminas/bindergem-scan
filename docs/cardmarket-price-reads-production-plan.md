@@ -2,11 +2,11 @@
 
 Goal: a user who opens or scans a card sees a price as soon as one exists, sees a clear state while a new one is read, and never waits on a scraper that has stopped answering. The scraper must recover on its own from a hung browser, and two scraper containers must share the work without fighting over one browser or one proxy address.
 
-Scope: the scraper service (`scraper/`), the scanapp API (`api/app/`), and the PokeSingle app (`~/StudioProjects/PokeSingle/lib/`). The existing behaviour is described in [daily-portfolio-prices.md](./daily-portfolio-prices.md). This plan changes what is listed here and keeps the rest.
+Scope: the scraper service (`scraper/`), the bindergem-scan API (`api/app/`), and the PokeSingle app (`~/StudioProjects/PokeSingle/lib/`). The existing behaviour is described in [daily-portfolio-prices.md](./daily-portfolio-prices.md). This plan changes what is listed here and keeps the rest.
 
 ## The case this prevents
 
-On 4 Oct 2026 the staging scraper `scanapp-scanapp-z1mwj4-scraper-1` stopped serving pages and did not recover:
+On 4 Oct 2026 the staging scraper `bindergem-scan-scraper-1` stopped serving pages and did not recover:
 
 - One request opened a browser and never returned. Its Chrome and `uc_driver` processes were left `<defunct>`.
 - The request thread still held the only browser slot (`_slots`, `MAX_BROWSERS=1`). Every later `/scrape` waited 30 seconds for that slot and returned `503 Busy`.
@@ -14,7 +14,7 @@ On 4 Oct 2026 the staging scraper `scanapp-scanapp-z1mwj4-scraper-1` stopped ser
 - The API recorded 158 of those 503 replies as used paid pages, 500 KB each (about 77 MB), although none of them reached Cardmarket. The Dokploy environment set the daily cap to 1000 pages and 1000 MB at the time, so the cap did not stop them.
 - Users who escalated a card waited for a result that never came.
 
-A second problem started on 5 Oct 2026 at 19:39 UTC. The EN-007 catalogue activation recreated the API container with `docker compose`, using the copied compose files in `/etc/scanapp-staging/rollback-speed030-20261004-v2`. That directory has no `.env`, so every `${VAR:-default}` in `compose.dokploy.yaml` fell back to its default instead of the Dokploy value:
+A second problem started on 5 Oct 2026 at 19:39 UTC. The EN-007 catalogue activation recreated the API container with `docker compose`, using the copied compose files in `/etc/bindergem-scan-staging/rollback-speed030-20261004-v2`. That directory has no `.env`, so every `${VAR:-default}` in `compose.dokploy.yaml` fell back to its default instead of the Dokploy value:
 
 | Variable | Dokploy `.env` | Running API |
 |---|---|---|
@@ -27,7 +27,7 @@ A second problem started on 5 Oct 2026 at 19:39 UTC. The EN-007 catalogue activa
 | `SCRAPER_SESSION_HOURLY` / `SCRAPER_IP_HOURLY` | 1000 / 1000 | 10 / 20 |
 | `SCRAPER_URL_COOLDOWN_S` | 60 | 1800 |
 
-`activation.json` lists only the four catalogue variables as its `environment_delta`. Every catalogue activation must start from the Dokploy `.env` (`docker compose --env-file /etc/dokploy/compose/scanapp-scanapp-z1mwj4/code/.env …`) and must compare the full container environment before and after.
+`activation.json` lists only the four catalogue variables as its `environment_delta`. Every catalogue activation must start from the Dokploy `.env` (`docker compose --env-file /etc/dokploy/compose/bindergem-scan/code/.env …`) and must compare the full container environment before and after.
 
 ## Where the current code can hang or waste
 
@@ -96,7 +96,7 @@ PokeSingle app
   │  GET /cardmarket/prices, /prices/batch, SSE /prices/events
   │  POST /cardmarket/escalations, /challenge-fallback
   ▼
-scanapp API
+bindergem-scan API
   ├─ cardmarket_jobs queue (SQLite)       priority, deadline_at
   ├─ LanePool                              one Lane per scraper URL
   │    ├─ lane a: dispatcher thread, StickySession, cooldown, breaker

@@ -1,6 +1,6 @@
 # Plan: try the server's PP-OCRv6 recognizer on the phone for the collector number (Android first)
 
-**Repos:** PokeSingle (`~/StudioProjects/PokeSingle`) for the app work; ScanApp (`~/WebstormProjects/scanapp`) only for reading files and the labels. New branch from latest PokeSingle `origin/main`. **Device:** Galaxy A55 (plugged in, screen on, Auto-Lock off).
+**Repos:** PokeSingle (`~/StudioProjects/PokeSingle`) for the app work; BinderGem Scan (`~/WebstormProjects/bindergem-scan`) only for reading files and the labels. New branch from latest PokeSingle `origin/main`. **Device:** Galaxy A55 (plugged in, screen on, Auto-Lock off).
 **Rules:** behind a build/`/config` switch, off by default; **0 wrong numbers**; no store publishing; open a PR, don't merge; photos and OCR text never in git; diagnostics compiled out of release. This is independent of PR #164/#165 (capture changes). Don't touch auto capture, iOS or staging.
 
 ## Why
@@ -9,10 +9,10 @@ The server already reads these footers well with **PP-OCRv6** (its full pipeline
 
 ## Model files (local, read-only, do not commit)
 
-`/Users/ioannischadjiminas/WebstormProjects/scanapp/data/catalogue-completion/20261004-01/runtime-models/`
+`/Users/ioannischadjiminas/WebstormProjects/bindergem-scan/data/catalogue-completion/20261004-01/runtime-models/`
 - `PP-OCRv6_rec_small.onnx` (21.2 MB fp32): text line recognizer
 - `PP-OCRv6_det_small.onnx` (9.9 MB fp32): text line detector
-- the character dictionary the server uses with the recognizer: find it in the ScanApp `.venv` RapidOCR package (`rapidocr/…`) or in the model metadata, and check which keys file matches `PP-OCRv6_rec_small`. Restrict decoding to the characters a collector number can contain (`0-9`, `A-Z`, `/`, `-`, `#`, `.`).
+- the character dictionary the server uses with the recognizer: find it in the BinderGem Scan `.venv` RapidOCR package (`rapidocr/…`) or in the model metadata, and check which keys file matches `PP-OCRv6_rec_small`. Restrict decoding to the characters a collector number can contain (`0-9`, `A-Z`, `/`, `-`, `#`, `.`).
 
 The server's usage is in `api/app/recognition/ocr.py` (`CardOcr`), with the preprocessing RapidOCR applies: recognizer input height 48, width scaled to the line's aspect (cap about 320), normalization `(x/255 - 0.5)/0.5`, CTC greedy decode.
 

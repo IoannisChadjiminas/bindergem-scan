@@ -1,5 +1,5 @@
 #!/bin/bash
-# Switch one ScanApp deployment to a catalogue release file, with a recorded rollback.
+# Switch one BinderGem Scan deployment to a catalogue release file, with a recorded rollback.
 #
 #   catalogue-release-switch.sh apply|preflight|prepare|forward|rollback|status
 #
@@ -11,7 +11,7 @@
 #   RELEASE_NAME   a name for this switch, used for the rollback directory (phase-e-20261110)
 #   PROJECT        the Dokploy Compose project (docker compose -p ...)
 # Optional (defaults are production's):
-#   CONFIG_DIR     /etc/scanapp-production
+#   CONFIG_DIR     /etc/bindergem-scan-production
 #   COMPOSE_FILE   compose.dokploy.production.yaml
 #   CODE_DIR       /etc/dokploy/compose/$PROJECT/code
 #   MANIFEST       absolute path of the sha256 list of the artifacts (paths relative to the data
@@ -30,7 +30,7 @@
 set -euo pipefail
 
 : "${RELEASE_NAME:?set RELEASE_NAME}" "${PROJECT:?set PROJECT}"
-CONFIG_DIR=${CONFIG_DIR:-/etc/scanapp-production}
+CONFIG_DIR=${CONFIG_DIR:-/etc/bindergem-scan-production}
 COMPOSE_FILE=${COMPOSE_FILE:-compose.dokploy.production.yaml}
 CODE_DIR=${CODE_DIR:-/etc/dokploy/compose/$PROJECT/code}
 MIN_FREE_MB=${MIN_FREE_MB:-3072}
@@ -41,7 +41,7 @@ SUDO="sudo -n"; [ "$(id -u)" = 0 ] && SUDO=
 
 value() { $SUDO grep -E "^$2=" "$1" | tail -1 | cut -d= -f2-; }
 flags() { $SUDO grep -E '^[A-Z0-9_]+=(true|false)$' "$1" | cut -d= -f1 | sort; }
-data_dir() { docker volume inspect "${PROJECT}_scanapp-data" --format '{{.Mountpoint}}'; }
+data_dir() { docker volume inspect "bindergem-scan-data" --format '{{.Mountpoint}}'; }
 
 recreate() {  # only the API; on a first start (no API container yet) the whole project
   local only="--no-deps api"
@@ -83,7 +83,7 @@ preflight() {
   $SUDO test -f "$R/catalogue-release.env.after" && pass "release staged in $R" || fail "release not staged: run prepare"
   $SUDO test -f "$CONFIG_DIR/planetscale.env" && pass "catalogue database role file present" || fail "$CONFIG_DIR/planetscale.env is missing"
   $SUDO test -f "$CODE_DIR/$COMPOSE_FILE" && pass "compose file present" || fail "$CODE_DIR/$COMPOSE_FILE is missing"
-  data=$(data_dir 2>/dev/null) && pass "data volume $data" || fail "data volume ${PROJECT}_scanapp-data is missing"
+  data=$(data_dir 2>/dev/null) && pass "data volume $data" || fail "data volume bindergem-scan-data is missing"
   if [ -n "${data:-}" ] && $SUDO test -f "$R/catalogue-release.env.after"; then
     for key in REFERENCE_FEATURES_DIR ARTWORK_BUNDLE_DIR; do
       dir=$(value "$R/catalogue-release.env.after" $key)

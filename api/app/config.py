@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     # Empty keeps holdings in the local catalogue file for tests.
     portfolio_database_url: SecretStr = SecretStr("")
     # Server-to-server portfolio registration; never supplied to mobile clients.
-    scanapp_service_token: SecretStr = SecretStr("")
+    scan_service_token: SecretStr = SecretStr("")
     # Public card-art mirror (docs/card-image-cdn.md). Empty keeps TCGdex URLs.
     # The R2 values are used only by scripts/mirror_card_images.py.
     card_image_cdn_base_url: str = ""
@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     product_api_live_gate_ready: bool = False
     planetscale_schema: str = "pokesingle_import_20261001"
     planetscale_import_id: str = "PS-IMPORT-001-20261001"
-    tmp_dir: Path = Path("/tmp/scanapp")
+    tmp_dir: Path = Path("/tmp/bindergem-scan")
     preprocess_config: str = "pad"
     use_ocr: bool = True
     use_grading: bool = True
@@ -245,7 +245,7 @@ class Settings(BaseSettings):
     # label/region workers but shares the loaded models and indexes; 1 keeps one scan at a time.
     scan_lanes: int = Field(default=1, ge=1, le=8)
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
-    session_cookie: str = "scanapp_session"
+    session_cookie: str = "bindergem_scan_session"
     session_ttl_days: int = 30
     store_captures: bool = True
     # Only with STORE_CAPTURES on: also keep the exact upload bytes beside the review copies.

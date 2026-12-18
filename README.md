@@ -1,4 +1,4 @@
-# Scanapp
+# BinderGem Scan
 
 Visual identification experiment for **English Pokémon cards**. The browser UI captures or uploads a photograph; FastAPI runs DINOv2 Small (ONNX) retrieval with optional RapidOCR reranking. Each scan keeps the upload, the image used for retrieval, and the ranking result under `datasets/review/` so failures can be inspected. Model weights are used as published — nothing is trained here.
 

@@ -142,11 +142,11 @@ def test_artwork_reference_cache_survives_concurrent_eviction(tmp_path):
     assert len(verifier._cache) <= 2
 
 
-MODELS = Path(os.environ.get('SCANAPP_TEST_MODELS_DIR', '/nonexistent'))
+MODELS = Path(os.environ.get('SCAN_TEST_MODELS_DIR', '/nonexistent'))
 
 
 @pytest.mark.skipif(not (MODELS / 'PP-OCRv6_det_small.onnx').is_file(),
-                    reason='set SCANAPP_TEST_MODELS_DIR to a directory with the ONNX models')
+                    reason='set SCAN_TEST_MODELS_DIR to a directory with the ONNX models')
 def test_two_real_lanes_read_concurrently_like_one(tmp_path):
     (tmp_path / 'models').symlink_to(MODELS, target_is_directory=True)
     runtime = Runtime(Settings(_env_file=None, data_dir=tmp_path, scan_lanes=2, ort_intra_threads=2,

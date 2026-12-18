@@ -28,7 +28,7 @@ class EuroRate:
 
     def __init__(self, path: Path | None = None, *, client: httpx.Client | None = None) -> None:
         self._path = path
-        self._client = client or httpx.Client(timeout=15, headers={"User-Agent": "scanapp-prices/1.0"})
+        self._client = client or httpx.Client(timeout=15, headers={"User-Agent": "bindergem-scan-prices/1.0"})
         self._lock = threading.Lock()
         self._rate: float | None = None
         self._day: str | None = None

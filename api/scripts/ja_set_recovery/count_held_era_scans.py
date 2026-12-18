@@ -5,7 +5,7 @@ regression panels, so no product decision rests on it.
 
 1. Export ids only from staging. No photos and no OCR text leave the server:
 
-    ssh auctaro-staging 'docker exec scanapp-scanapp-z1mwj4-api-1 python3 -c "
+    ssh auctaro-staging 'docker exec bindergem-scan-api-1 python3 -c "
     import sqlite3,json
     c=sqlite3.connect(\\"file:/data/results.sqlite?mode=ro\\",uri=True)
     for sid,ses,ts,st,o,cr,conf in c.execute(\\"select id,session_id,created_at,status,ocr_json,combined_ranking_json,confirmed_card_id from scans\\"):

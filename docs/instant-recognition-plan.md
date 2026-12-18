@@ -2,7 +2,7 @@
 
 **Goal:** when a card stops in front of the camera, show the likely card in about **0.3 s or less**, then confirm it in the background. Do it **without lowering the hard rule: no wrong card is accepted automatically.** The phone's fast answer is a "likely" suggestion. Only agreement between independent signals, or the user's tap, confirms it.
 
-**Repos:** PokeSingle (`~/StudioProjects/PokeSingle`) for the app. ScanApp (`~/WebstormProjects/scanapp`) for the index builder, a logging-only server change, and the offline measurements.
+**Repos:** PokeSingle (`~/StudioProjects/PokeSingle`) for the app. BinderGem Scan (`~/WebstormProjects/bindergem-scan`) for the index builder, a logging-only server change, and the offline measurements.
 
 **Rules for every phase:** one switch per piece (`/config` or a build flag), default off until measured; open PRs, don't merge; no store publishing; photos and OCR text never in git; `flutter analyze` clean, `flutter test` passing (the two known failing tests, `inapp_cardmarket_reader_test` and `match_sheet_test`, fail on main too); diagnostics compiled out of release builds.
 
@@ -40,7 +40,7 @@ Rules:
 - **Slabs:** out of scope for the first version (embed the card window inside the slab later).
 - **Version safety:** the index pack carries the model hash, catalogue version and index hash. The phone shows "likely" only when its index and model match the server's `/config` versions. Otherwise it behaves as today.
 
-## Phase 0: offline feasibility (ScanApp + a Mac script, about 1–2 days)
+## Phase 0: offline feasibility (BinderGem Scan + a Mac script, about 1–2 days)
 
 Use the 157-photo panel, the 312-photo eBay corpus labels, and the simulated phone vectors (`api/scripts/simulate_client_embedding.py`, the Core ML model from branch `claude/device-hints-13ebd5`, or the shipped one):
 1. For each photo, take the phone-style crop, embed it, and search the **fp16, int8 and product-quantized** indexes built from the server's `embeddings.npy` (collapse the 561 duplicate IDs, and keep the English/Japanese twin pairs as one "card group").
@@ -50,7 +50,7 @@ Use the 157-photo panel, the 312-photo eBay corpus labels, and the simulated pho
 
 **Gate:** top-5 contains the label on ≥ 97% of photos, and a margin rule exists that gives wrong-likely < 1% while showing a likely on ≥ 60% of raw-card photos. If not, stop and report.
 
-## Phase 1: ScanApp, index pack builder and log fields (about 2–3 days)
+## Phase 1: BinderGem Scan, index pack builder and log fields (about 2–3 days)
 
 - `api/scripts/export_phone_index.py`: from the server's index and catalogue, build `index.bin` (chosen format), `ids.json` (card ID, with duplicate groups and twin groups), and `manifest.json` (model sha `2ddf6ec7…`, catalogue version / import ID, index sha256, format, dim, count, build date). Deterministic, with a test.
 - Also build `cards.json` (compact): per card ID, name, set name, collector number, set total, language, image URL, for the "likely" screen. Target ≤ 4 MB gzipped.
@@ -101,7 +101,7 @@ Per phase, report on the same labeled sets (panel, eBay corpus, and the owner's 
 
 - **Wrong-likely and trust:** a flickering or wrong chip hurts more than a slow answer. The stability rule and a conservative margin are the main defense, and the likely is never auto-saved.
 - **Same artwork, many printings:** English/Japanese twins, Prize Pack and reprints. The chip shows the group; the printing choice stays with the text or the user.
-- **Index freshness:** each catalogue release needs a new index pack. Define who builds it (a ScanApp release step), how the app updates it (silent background download), and what happens during a mismatch.
+- **Index freshness:** each catalogue release needs a new index pack. Define who builds it (a BinderGem Scan release step), how the app updates it (silent background download), and what happens during a mismatch.
 - **Android quality:** the 132 ms embedding and no card finder limit the live loop. Expect Android to lag iOS in speed and coverage at first.
 - **Battery, heat and memory:** continuous embedding is the main cost. Rate-limit and measure before enabling by default.
 - **Slabs and sleeved cards:** lower accuracy; excluded from the first version.
@@ -109,8 +109,8 @@ Per phase, report on the same labeled sets (panel, eBay corpus, and the owner's 
 
 ## Order of work
 
-1. **Phase 0** (offline, ScanApp): feasibility and the likely rule.
-2. **Phase 1** (ScanApp): index pack builder and log fields. In parallel: finish the Android pieces (embedding with the speed guard and model ID, PP-OCR number reader).
+1. **Phase 0** (offline, BinderGem Scan): feasibility and the likely rule.
+2. **Phase 1** (BinderGem Scan): index pack builder and log fields. In parallel: finish the Android pieces (embedding with the speed guard and model ID, PP-OCR number reader).
 3. **Phase 2** (iOS): the index, the live loop, the "likely" chip.
 4. **Phase 3** (Android).
 5. **Phase 4** (optional): local confirmation and offline mode.

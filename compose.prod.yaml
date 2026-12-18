@@ -2,7 +2,7 @@
 #   docker compose -f compose.yaml -f compose.prod.yaml up -d
 services:
   api:
-    image: ${API_IMAGE:-scanapp-api:prod}
+    image: ${API_IMAGE:-bindergem-scan-api:prod}
     restart: unless-stopped
     ports: []
     environment:
@@ -17,7 +17,7 @@ services:
     pids_limit: 256
 
   web:
-    image: ${WEB_IMAGE:-scanapp-web:prod}
+    image: ${WEB_IMAGE:-bindergem-scan-web:prod}
     restart: unless-stopped
     ports:
       - "80:80"

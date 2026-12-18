@@ -156,7 +156,7 @@ Restarted only the staging API to reload its validated snapshot. Public health i
 ## Persistent catalogue release selection — 2026-10-08
 
 The staging API reads `PLANETSCALE_SCHEMA` and `PLANETSCALE_IMPORT_ID` from
-`/etc/scanapp-staging/catalogue-release.env`, a required raw Compose environment
+`/etc/bindergem-scan-staging/catalogue-release.env`, a required raw Compose environment
 file outside the Git checkout. These keys intentionally have no entries in the
 API's Compose `environment` block: that block would override the release file.
 Dokploy's generated `.env` and saved environment are no longer authoritative for
@@ -201,16 +201,16 @@ Evidence is saved in the Flutter repository as
 `docs/scan-variant-quarantine-live.json`.
 
 The previous accuracy-007 image/source are retained as
-`scanapp-staging-rollback:staging-accuracy-008` and
-`/etc/scanapp-staging/rollback-staging-accuracy-008/`. Accuracy-007 has its own
+`bindergem-scan-staging-rollback:staging-accuracy-008` and
+`/etc/bindergem-scan-staging/rollback-staging-accuracy-008/`. Accuracy-007 has its own
 matching rollback image/directory. Local deployment log:
-`/tmp/scanapp-staging-accuracy-008-deploy.log`. Changes remain uncommitted/unpushed;
+`/tmp/bindergem-scan-staging-accuracy-008-deploy.log`. Changes remain uncommitted/unpushed;
 include the complete tested runtime changes before a future Git-triggered rollout.
 
 ## STAGING-ACCURACY-006 — 2026-10-01
 
 User explicitly approved STAGING-ACCURACY-006 in this chat. Applied only to the
-Scanapp staging API via SSH and `docker compose ... build api` followed by
+BinderGem Scan staging API via SSH and `docker compose ... build api` followed by
 `up -d --no-deps api`; no Git push/deployment hook was used. Web and scraper
 container IDs remained `3dfcfe247c40` and `66b2a00e20b3`. API changed from
 `61dd9b739ad1` to `284ea2331c99`; runtime checksums matched the local seven-file
@@ -237,9 +237,9 @@ regressed; no hypothetical false confident acceptance occurred with automatic
 matching enabled only in memory. Arctibax variant contamination disappeared.
 These are stress probes, not a representative camera accuracy benchmark.
 
-Rollback image: `scanapp-staging-rollback:staging-accuracy-006`.
+Rollback image: `bindergem-scan-staging-rollback:staging-accuracy-006`.
 Protected source archive, image name and before/after container inventory:
-`/etc/scanapp-staging/rollback-staging-accuracy-006/`. The deployment script rolls
+`/etc/bindergem-scan-staging/rollback-staging-accuracy-006/`. The deployment script rolls
 back its bounded source files and retags the preserved image if build/restart or
 readiness verification fails. Proposed orientation source is moved into that
 archive on rollback, not deleted. Preserve existing source edits to the variant
@@ -252,15 +252,15 @@ in the Flutter repository's `docs/scan-edge-case-fixes.md` after verification.
 
 ## Connection and operating model
 
-The existing Dokploy Scanapp service uses `compose.dokploy.yaml`. Its API defaults
+The existing Dokploy BinderGem Scan service uses `compose.dokploy.yaml`. Its API defaults
 to `CATALOGUE_BACKEND=planetscale`; other Compose files and local development still
 default to SQLite. Only the API receives database credentials, never the web build.
 
-Create a dedicated `bindergem-scanapp-staging` user-defined role on `bindergem-catalogue/main`
+Create a dedicated `bindergem-bindergem-scan-staging` user-defined role on `bindergem-catalogue/main`
 with **only** `pg_read_all_data`. The loader rejects admin/write roles and requires
 hostname-verified TLS. Save `PLANETSCALE_DATABASE_URL=<connection URL>` in a
 root-owned mode-0600 file on the staging host:
-`/etc/scanapp-staging/planetscale.env`. This is outside Dokploy's Git checkout;
+`/etc/bindergem-scan-staging/planetscale.env`. This is outside Dokploy's Git checkout;
 automatic redeploys retain it. `PLANETSCALE_ENV_FILE` may select a different secret
 file. Never commit the URL or put it in frontend variables or build arguments.
 
@@ -316,9 +316,9 @@ Approved changes `STAGING-VARIANTS-004` and `PS-FUECOCO-005`:
 - 204 API tests passed. Simulator UI confirmation/history/portfolio tests
   passed for both downloaded Fuecoco V1/V2 photos. Thresholds are unchanged.
 
-API rollback image: `scanapp-staging-rollback:staging-variants-004`;
+API rollback image: `bindergem-scan-staging-rollback:staging-variants-004`;
 original runtime files/compose archive:
-`/etc/scanapp-staging/rollback-staging-variants-004/code-before.tar.gz`.
+`/etc/bindergem-scan-staging/rollback-staging-variants-004/code-before.tar.gz`.
 The SQL correction and rollback are also archived with mode 0600 in that
 same remote rollback directory. Runtime file checksums match the tested local
 files. Source edits remain local/unpushed; a future Git-based deploy must

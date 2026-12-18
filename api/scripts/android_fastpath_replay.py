@@ -39,7 +39,7 @@ from app.scan_summary import parse_quad  # noqa: E402
 from dart_card_text_port import CardText, Line  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-MAIN = Path.home() / 'WebstormProjects/scanapp'
+MAIN = Path.home() / 'WebstormProjects/bindergem-scan'
 PARITY = 'data/latency/android-recognition-parity-20261023'
 MODEL_ID = '2ddf6ec79e37/litert-fp16'
 

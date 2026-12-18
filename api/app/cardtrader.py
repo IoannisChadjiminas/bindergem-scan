@@ -29,7 +29,7 @@ CARD_PAGE = "https://www.cardtrader.com/cards/{blueprint_id}"
 POKEMON_GAME_ID = 5
 MAX_ROWS = 20
 MAX_BLUEPRINTS = 3
-USER_AGENT = "scanapp-cardtrader/1.0"
+USER_AGENT = "bindergem-scan-cardtrader/1.0"
 # Raised when the stored list gains something: an older list is imported again.
 MAP_VERSION = "5"
 # First edition copies of these expansions are kept in another one, as its

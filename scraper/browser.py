@@ -303,7 +303,7 @@ def _sample_page(session: object, stop: threading.Event) -> None:
 
 
 def run_attempt(session: PageSession, url: str, *, parse_html, catalogue_listing: bool = False) -> dict:
-    """Drive one page. `parse_html(url, html)` returns the scanapp parser dict.
+    """Drive one page. `parse_html(url, html)` returns the bindergem-scan parser dict.
 
     Navigation, captcha handling, and cleanup all share one deadline. A stalled
     call is aborted by the watchdog so the browser slot cannot outlive it.

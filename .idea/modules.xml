@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/scanapp.iml" filepath="$PROJECT_DIR$/.idea/scanapp.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/bindergem-scan.iml" filepath="$PROJECT_DIR$/.idea/bindergem-scan.iml" />
     </modules>
   </component>
 </project>

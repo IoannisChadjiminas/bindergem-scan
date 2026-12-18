@@ -1,8 +1,8 @@
-# Scanapp: Next.js Visual Card Recognition Experiment
+# BinderGem Scan: Next.js Visual Card Recognition Experiment
 
 ## 1. Objective and scope
 
-Build in `/Users/ioannischadjiminas/WebstormProjects/scanapp`, following its `AGENTS.md` and bundled Next.js documentation.
+Build in `/Users/ioannischadjiminas/WebstormProjects/bindergem-scan`, following its `AGENTS.md` and bundled Next.js documentation.
 
 **Hypothesis:** English Pokémon cards can be identified from real phone photos at useful accuracy and latency, including when the collector number is unreadable.
 
@@ -134,7 +134,7 @@ Support native Linux ARM64 for Apple Silicon Docker and Linux AMD64 for DigitalO
 The intended first-run workflow, once implemented:
 
 ```bash
-cd /Users/ioannischadjiminas/WebstormProjects/scanapp
+cd /Users/ioannischadjiminas/WebstormProjects/bindergem-scan
 cp .env.example .env
 docker compose --profile tools run --build --rm bootstrap
 docker compose up --build -d

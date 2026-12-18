@@ -4,7 +4,7 @@
 Same queue as the Chrome extension: claim → open product URL → extract
 prices (and listing image) → complete. Turnstile uses the OS mouse click.
 Error 1015 releases the job and goes quiet so the extension can take over.
-Touch /tmp/scanapp-helper-cdp.stop to halt.
+Touch /tmp/bindergem-scan-helper-cdp.stop to halt.
 """
 
 from __future__ import annotations
@@ -23,11 +23,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cdp_listing import listing_image_helpers  # noqa: E402
 
-API_BASE = os.environ.get("SCANAPP_API_BASE", "http://127.0.0.1:8000/api/v1")
-TOKEN_PATH = Path(os.environ.get("SCANAPP_CDP_JOB_TOKEN_FILE", "/tmp/scanapp-cdp-job.token"))
-LOG_PATH = Path("/tmp/scanapp-helper-cdp.log")
-STOP_PATH = Path("/tmp/scanapp-helper-cdp.stop")
-COOLDOWN_PATH = Path("/tmp/scanapp-helper-cdp.cooldown")
+API_BASE = os.environ.get("SCAN_API_BASE", "http://127.0.0.1:8000/api/v1")
+TOKEN_PATH = Path(os.environ.get("SCAN_CDP_JOB_TOKEN_FILE", "/tmp/bindergem-scan-cdp-job.token"))
+LOG_PATH = Path("/tmp/bindergem-scan-helper-cdp.log")
+STOP_PATH = Path("/tmp/bindergem-scan-helper-cdp.stop")
+COOLDOWN_PATH = Path("/tmp/bindergem-scan-helper-cdp.cooldown")
 HELPER_ID = "cdp"
 PARSER_VERSION = "offers-v1"
 IDLE_POLL_S = 1.0
@@ -36,8 +36,8 @@ CHROME_IDLE_S = 45.0
 PAGE_DEADLINE_S = 20.0
 POLL_S = 0.05
 CF_MAX_S = 40.0
-RATE_LIMIT_PAUSE_S = float(os.environ.get("SCANAPP_CDP_RATE_LIMIT_S", "900"))
-RATE_LIMIT_MAX_S = float(os.environ.get("SCANAPP_CDP_RATE_LIMIT_MAX_S", "3600"))
+RATE_LIMIT_PAUSE_S = float(os.environ.get("SCAN_CDP_RATE_LIMIT_S", "900"))
+RATE_LIMIT_MAX_S = float(os.environ.get("SCAN_CDP_RATE_LIMIT_MAX_S", "3600"))
 
 COLLECT_JS = (
     "(() => {\n"

@@ -218,7 +218,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Scanapp API",
+    title="BinderGem Scan API",
     version="0.1.0",
     lifespan=lifespan,
     openapi_url="/api/v1/openapi.json",

@@ -50,7 +50,7 @@ def test_paid_lease_excludes_other_workers_and_fences_stale_releases(tmp_path):
 def test_product_api_checks_fail_closed_and_validate_responses():
     with pytest.raises(SubscriptionUnavailable):
         SubscriptionClient(Settings())
-    settings = Settings(product_api_url='https://product.example', scanapp_service_token='x' * 32)
+    settings = Settings(product_api_url='https://product.example', scan_service_token='x' * 32)
     def handler(request):
         assert request.headers['authorization'] == 'Bearer ' + 'x' * 32
         if request.url.path.endswith('/eligible'):
@@ -95,7 +95,7 @@ def test_scan_attempt_is_single_execution_and_result_and_outbox_commit_together(
 
 
 def test_scan_service_requires_matching_attempt_and_confirmed_settlement():
-    settings = Settings(product_api_url='https://product.example', scanapp_service_token='x' * 32)
+    settings = Settings(product_api_url='https://product.example', scan_service_token='x' * 32)
     def handler(request):
         if request.url.path.endswith('/claim'):
             return httpx.Response(200, json={'state': 'claimed', 'attemptId': 'attempt', 'permitId': '42'})

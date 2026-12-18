@@ -88,7 +88,7 @@ PRISTINE = "P10"
 PRISTINE_GRADERS = ("CGC",)
 GRADE = re.compile(r"^(10|[1-9](\.5)?|P10)$")
 _PRISTINE = re.compile(r"\b(pristine|perfect)\b", re.IGNORECASE)
-USER_AGENT = "scanapp-prices/1.0"
+USER_AGENT = "bindergem-scan-prices/1.0"
 
 # Words sellers put between the grader and the number: "PSA GEM MT 10".
 _FILLER = r"(?:\s*[:\[\]\(\)\-#]?\s*(?:gem|mint|mt|nm|nm-mt|grade|graded|pristine|perfect)\b)*"

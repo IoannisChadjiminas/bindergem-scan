@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/Users/ioannischadjiminas/WebstormProjects/scanapp/api/scripts/ja_set_recovery")
+sys.path.insert(0, "/Users/ioannischadjiminas/WebstormProjects/bindergem-scan/api/scripts/ja_set_recovery")
 from prepare_sql import TABLES, connect, jlit, lit, token  # noqa: E402
 
 PARENT = "pokesingle_completion_20261127_rar2"
@@ -83,7 +83,7 @@ END $acl$;""")
         "change": "3,908 Japanese rarities filled from Limitless's set lists (same set code and number, names agree, "
                   "label mapped by the catalogue's own set or era usage). The 664 full-art cards' reference features rebuilt "
                   "with the full-art box.",
-        "rollback": "scanapp docs/catalogue-japanese-rarity-20261127.md", "md5_before": digest["md5"], "md5_after": cards_md5,
+        "rollback": "bindergem-scan docs/catalogue-japanese-rarity-20261127.md", "md5_before": digest["md5"], "md5_after": cards_md5,
     }
     patch = {
         "parent_schema": PARENT, "parent_import_id": PARENT_IMPORT,

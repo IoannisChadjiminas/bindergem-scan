@@ -1,4 +1,4 @@
-"""Private PokeSingle API integration. No browser sessions or client credentials."""
+"""Private bindergem-api integration. No browser sessions or client credentials."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ router = APIRouter()
 
 
 def require_service(request: Request, authorization: str | None = Header(default=None)) -> None:
-    expected = request.app.state.settings.scanapp_service_token.get_secret_value()
+    expected = request.app.state.settings.scan_service_token.get_secret_value()
     if not expected:
         raise HTTPException(status_code=404, detail="Not found")
     # Refuse weak/misconfigured credentials as well as absent configuration.

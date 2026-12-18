@@ -1,4 +1,4 @@
-function scanappCollectExpansion() {
+function bindergemScanCollectExpansion() {
   const pageUrl = window.location.href;
   const title = document.title || "";
   const challengeText = `${title} ${document.body?.innerText || ""}`.toLowerCase();
@@ -109,4 +109,4 @@ function scanappCollectExpansion() {
   return { pageUrl, products, nextPage, expansions, challenge };
 }
 
-scanappCollectExpansion();
+bindergemScanCollectExpansion();

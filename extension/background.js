@@ -31,7 +31,7 @@ async function ensureOffscreen() {
       url: "offscreen.html",
       reasons: ["WORKERS"],
       justification:
-        "Poll Scanapp for new Cardmarket jobs without waiting for Chrome's 30-second alarm limit.",
+        "Poll BinderGem Scan for new Cardmarket jobs without waiting for Chrome's 30-second alarm limit.",
     });
   } catch {
     // Already open, or this Chrome build rejected the offscreen document.

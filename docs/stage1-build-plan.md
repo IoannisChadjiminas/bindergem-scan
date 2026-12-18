@@ -2,7 +2,7 @@
 
 **Repos:**
 - **PokeSingle** (`~/StudioProjects/PokeSingle`): parts A, B and B2.
-- **ScanApp** (`~/WebstormProjects/scanapp`): part C.
+- **BinderGem Scan** (`~/WebstormProjects/bindergem-scan`): part C.
 
 **Background:** `docs/stage0-on-device-plan.md` and `docs/experiments/stage0-simulation-20261021.md`, rounds 1–3 on PR #65 (branch `cursor/stage0-simulation`). The simulation's stage 1 gate answered **40 of 157 photos (25.5%) with 0 wrong answers**. The search plus lookup costs about **2 ms**, against about 5–9 s for the full pipeline.
 
@@ -49,7 +49,7 @@ Phase 0 passed: `docs/experiments/ondevice-embedding-phase0-20261020.md` on bran
   - L2-normalise in code
 - **Send:** `client_embedding` = base64 float16 (384 values, about 1 KB) plus `model` id. Do it only when `GET /config` returns `client_embedding: true`, and within the existing deadline.
 - **Tests:**
-  - golden fixtures `data/latency/ondevice-embedding-20261020/ondevice_golden.npz` (in the ScanApp main checkout, not in git): cosine ≥ 0.995 for each
+  - golden fixtures `data/latency/ondevice-embedding-20261020/ondevice_golden.npz` (in the BinderGem Scan main checkout, not in git): cosine ≥ 0.995 for each
   - timing on a real iPhone, reported
 - **Android:** see Part B2.
 
@@ -69,7 +69,7 @@ Without a phone embedding, the stage 1 gate and stage 1b both abstain (`no_embed
   - Report the model size (fp16 about 43 MB; 8-bit about 22 MB if it passes).
 - **Delivery:** not in the base app. Use **Play Asset Delivery** (fast-follow or on-demand asset pack), verify the sha256, and send no embedding until it's present. Report the base APK/AAB size before and after, which should be unchanged.
 - **Input and preprocessing:** identical to Part B (straightened card crop; for slabs, the card window for the embedding only; 224×224 bicubic with black padding; ImageNet mean and std; NCHW; L2-normalise in code). Share the preprocessing in Dart where possible so iOS and Android can't drift.
-- **Model id:** a new id per runtime and precision, e.g. `2ddf6ec79e37/litert-fp16`. **The server must accept it:** add the id to the `client_embedding` allow-list in ScanApp (`api/app/recognition/client_embedding.py`) once the gates pass, in a small server PR.
+- **Model id:** a new id per runtime and precision, e.g. `2ddf6ec79e37/litert-fp16`. **The server must accept it:** add the id to the `client_embedding` allow-list in BinderGem Scan (`api/app/recognition/client_embedding.py`) once the gates pass, in a small server PR.
 - **Send:** `client_embedding` exactly as on iOS, only when `GET /config` returns `client_embedding: true`, and within the existing deadline (300 ms on Android). On timeout, send nothing.
 - **If no candidate passes the gates:** don't ship B2. Report the numbers. Android keeps the full pipeline, and we revisit later (e.g. a smaller distilled model).
 
