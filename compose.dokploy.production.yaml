@@ -100,7 +100,7 @@ services:
       # Stage 1b printing-twin guard. Off in production until staging stays clean.
       STAGE1_TWIN_GUARD: ${STAGE1_TWIN_GUARD:-false}
       STAGE1_FAMILY_VECTOR: ${STAGE1_FAMILY_VECTOR:-false}
-      STAGE1B_FRAME_FALLBACK: ${STAGE1B_FRAME_FALLBACK:-false}
+      STAGE1B_FRAME_FALLBACK: ${STAGE1B_FRAME_FALLBACK:-true}
       OCR_PRINTING_FROM_TEXT: ${OCR_PRINTING_FROM_TEXT:-true}
       SCAN_STREAM_RESULTS: ${SCAN_STREAM_RESULTS:-true}
       PREVIEW_LANGUAGE_ORDER: ${PREVIEW_LANGUAGE_ORDER:-true}
@@ -109,6 +109,23 @@ services:
       # CLIENT_TEXT_OCR=footer it stands in for the server's footer read when it confirms
       # the visual answer. Staging replay 2026-10-20: -7.2% CPU, no wrong answers.
       APP_CLIENT_TEXT: ${APP_CLIENT_TEXT:-true}
+      # Phone recognition and stage-1 checks, as tested on staging (compose.dokploy.yaml).
+      # Without these lines Dokploy's values never reach the container (18 December 2026).
+      APP_CLIENT_LABEL: ${APP_CLIENT_LABEL:-true}
+      APP_CLIENT_QUALITY: ${APP_CLIENT_QUALITY:-true}
+      APP_CLIENT_EMBEDDING: ${APP_CLIENT_EMBEDDING:-true}
+      STAGE1_EARLY_EXIT: ${STAGE1_EARLY_EXIT:-true}
+      STAGE1_BACKGROUND_CHECK: ${STAGE1_BACKGROUND_CHECK:-true}
+      STAGE1_CHECK_PHONE_INPUTS: ${STAGE1_CHECK_PHONE_INPUTS:-false}
+      STAGE1_SAMPLE_RATE: ${STAGE1_SAMPLE_RATE:-1.0}
+      STAGE1_REQUIRE_CONFIRMATION: ${STAGE1_REQUIRE_CONFIRMATION:-true}
+      STAGE1B_TEXT_VERIFY: ${STAGE1B_TEXT_VERIFY:-true}
+      STAGE1_SET_TOTALS: ${STAGE1_SET_TOTALS:-true}
+      STAGE1_NORMALIZE_DUPLICATES: ${STAGE1_NORMALIZE_DUPLICATES:-true}
+      STAGE1_PRINTING_GROUPS: ${STAGE1_PRINTING_GROUPS:-true}
+      STAGE1_PROMO_NUMBERS: ${STAGE1_PROMO_NUMBERS:-true}
+      STAGE1B_SERVER_FRAME: ${STAGE1B_SERVER_FRAME:-true}
+      STAGE1_FUZZY_NAME: ${STAGE1_FUZZY_NAME:-false}
       CLIENT_TEXT_HINTS: ${CLIENT_TEXT_HINTS:-true}
       CLIENT_TEXT_OCR: ${CLIENT_TEXT_OCR:-footer}
       # Off by default. CLIENT_TEXT_AGREE: the phone's name and number may stand in for the footer read
