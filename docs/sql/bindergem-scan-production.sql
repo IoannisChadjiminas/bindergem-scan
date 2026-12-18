@@ -1,7 +1,10 @@
--- Prepared for review; NOT applied. Scanner tables in bindergem-production only.
+-- Scanner tables in bindergem-production only.
 -- Use a pre-existing dedicated user-defined runtime role without broad data roles.
 -- Connect with a private libpq service definition, not a URL in shell arguments.
 -- PGSERVICE=bindergem-scan-production-admin psql -v ON_ERROR_STOP=1 -v bindergem_scan_role=<name> -f docs/sql/bindergem-scan-production.sql
+-- <name> is the Postgres role: the pscale username without its `.eymnv69wyi8n` routing suffix.
+-- Applied 2026-12-18 (role bindergem-scan-runtime). Tables created by a temporary admin role
+-- must go to `postgres` when it is removed: pscale role delete ... --successor postgres.
 \set ON_ERROR_STOP on
 \if :{?bindergem_scan_role}
 \else
@@ -16,12 +19,12 @@ DO $$ BEGIN
     RAISE EXCEPTION 'Wrong database for BinderGem Scan production schema';
   END IF;
 END $$;
-SELECT set_config('bindergem-scan.production_role', :'bindergem_scan_role', true);
+SELECT set_config('bindergem_scan.production_role', :'bindergem_scan_role', true);
 DO $$
 DECLARE target_role record; relation record;
 BEGIN
   SELECT oid, rolsuper, rolbypassrls INTO target_role FROM pg_roles
-    WHERE rolname = current_setting('bindergem-scan.production_role');
+    WHERE rolname = current_setting('bindergem_scan.production_role');
   IF NOT FOUND THEN RAISE EXCEPTION 'Create the dedicated BinderGem Scan runtime role first'; END IF;
   IF target_role.rolsuper OR target_role.rolbypassrls
      OR pg_has_role(target_role.oid, 'pg_read_all_data', 'MEMBER')
