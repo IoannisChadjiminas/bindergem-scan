@@ -1,7 +1,7 @@
 # Plan: raise Android fast-path coverage using the ground-truth labels
 
 **Repos:**
-- **PokeSingle** (`~/StudioProjects/PokeSingle`): Android text, corners, model ID.
+- **bindergem-app** (`~/StudioProjects/bindergem-app`): Android text, corners, model ID.
 - **BinderGem Scan** (`~/WebstormProjects/bindergem-scan`): only the analysis scripts and the report. **No server recognition changes** unless step 1 proves a server-side cause.
 
 **Device:** Galaxy A55, plus one older Android phone for the final check.

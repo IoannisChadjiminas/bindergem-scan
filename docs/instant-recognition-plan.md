@@ -2,7 +2,7 @@
 
 **Goal:** when a card stops in front of the camera, show the likely card in about **0.3 s or less**, then confirm it in the background. Do it **without lowering the hard rule: no wrong card is accepted automatically.** The phone's fast answer is a "likely" suggestion. Only agreement between independent signals, or the user's tap, confirms it.
 
-**Repos:** PokeSingle (`~/StudioProjects/PokeSingle`) for the app. BinderGem Scan (`~/WebstormProjects/bindergem-scan`) for the index builder, a logging-only server change, and the offline measurements.
+**Repos:** bindergem-app (`~/StudioProjects/bindergem-app`) for the app. BinderGem Scan (`~/WebstormProjects/bindergem-scan`) for the index builder, a logging-only server change, and the offline measurements.
 
 **Rules for every phase:** one switch per piece (`/config` or a build flag), default off until measured; open PRs, don't merge; no store publishing; photos and OCR text never in git; `flutter analyze` clean, `flutter test` passing (the two known failing tests, `inapp_cardmarket_reader_test` and `match_sheet_test`, fail on main too); diagnostics compiled out of release builds.
 

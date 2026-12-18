@@ -1,6 +1,6 @@
 # Plan: read collector numbers on vintage (WOTC-era) cards on the phone
 
-**Repo:** PokeSingle (`~/StudioProjects/PokeSingle`). Start a new branch from latest `origin/main`.
+**Repo:** bindergem-app (`~/StudioProjects/bindergem-app`). Start a new branch from latest `origin/main`.
 **Rules:**
 - **No server changes.**
 - **Stay inside the existing text deadline** (250 ms iOS / 300 ms Android).

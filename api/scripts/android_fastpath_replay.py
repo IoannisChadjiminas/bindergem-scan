@@ -267,7 +267,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ocr', type=Path, required=True, help='local A55 ML Kit capture (never committed)')
     parser.add_argument('--data-root', type=Path, default=MAIN)
-    parser.add_argument('--set-totals-dart', type=Path, default=Path.home() / 'StudioProjects/PokeSingle/lib/data/set_totals.dart')
+    parser.add_argument('--set-totals-dart', type=Path, default=Path.home() / 'StudioProjects/bindergem-app/lib/data/set_totals.dart')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--vectors', choices=('android', 'server-gallery-quad'), default='server-gallery-quad')
     parser.add_argument('--vector-cache', type=Path, help='cache for the stand-in vectors (local, never committed)')

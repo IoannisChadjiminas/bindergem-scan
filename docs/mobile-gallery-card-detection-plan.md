@@ -1,6 +1,6 @@
 # Plan: find the card in gallery photos and screenshots (PokeSingle app)
 
-**Repo to change:** `~/StudioProjects/PokeSingle` (Flutter app). The BinderGem Scan server needs no change for this.
+**Repo to change:** `~/StudioProjects/bindergem-app` (Flutter app). The BinderGem Scan server needs no change for this.
 **Goal:** a photo picked from the gallery, including a phone screenshot of an auction or Facebook listing, reaches the server with the card's corners (`card_quad`), the phone's text read (`client_text`) and the slab hint (`graded`), exactly like a live-camera scan does today.
 **Approved by the owner.** The app isn't live yet, so this ships with the first store release.
 

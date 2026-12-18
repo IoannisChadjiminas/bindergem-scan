@@ -2,7 +2,7 @@
 
 **Why:** on the A55 listing-photo panel, ML Kit read only **46 of 102** labeled collector numbers, and enhanced footer crops added nothing (PokeSingle draft PR #162, report in `/tmp/pokesingle-android-footer/docs/android-footer-reading-results.md`). Listing photos show a small card, so the number may be too few pixels tall to read in any case. **Real camera captures have far more pixels on the number.** This test measures the real scenario.
 
-**Repo:** PokeSingle (`~/StudioProjects/PokeSingle`). New branch from latest `origin/main`.
+**Repo:** bindergem-app (`~/StudioProjects/bindergem-app`). New branch from latest `origin/main`.
 **Device:** Galaxy A55 (USB debugging on, screen awake, Auto-Lock off, plugged in).
 **Rules:** diagnostics only: **no recognition behaviour changes, nothing merged, nothing published.** Photos and OCR text stay out of git. Don't touch staging settings.
 

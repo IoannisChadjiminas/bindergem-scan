@@ -1,6 +1,6 @@
 # Plan: reduce blurry manual captures on Android
 
-**Repo:** PokeSingle (`~/StudioProjects/PokeSingle`). New branch from latest `origin/main`.
+**Repo:** bindergem-app (`~/StudioProjects/bindergem-app`). New branch from latest `origin/main`.
 **Device:** Galaxy A55. **Rules:** every behaviour change behind its own switch (a build flag or `/config`), measured alone; no store publishing; open a PR, don't merge; `flutter analyze` clean and `flutter test` passing.
 
 ## Why

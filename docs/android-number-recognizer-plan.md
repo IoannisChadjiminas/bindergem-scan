@@ -1,6 +1,6 @@
 # Plan: try the server's PP-OCRv6 recognizer on the phone for the collector number (Android first)
 
-**Repos:** PokeSingle (`~/StudioProjects/PokeSingle`) for the app work; BinderGem Scan (`~/WebstormProjects/bindergem-scan`) only for reading files and the labels. New branch from latest PokeSingle `origin/main`. **Device:** Galaxy A55 (plugged in, screen on, Auto-Lock off).
+**Repos:** bindergem-app (`~/StudioProjects/bindergem-app`) for the app work; BinderGem Scan (`~/WebstormProjects/bindergem-scan`) only for reading files and the labels. New branch from latest PokeSingle `origin/main`. **Device:** Galaxy A55 (plugged in, screen on, Auto-Lock off).
 **Rules:** behind a build/`/config` switch, off by default; **0 wrong numbers**; no store publishing; open a PR, don't merge; photos and OCR text never in git; diagnostics compiled out of release. This is independent of PR #164/#165 (capture changes). Don't touch auto capture, iOS or staging.
 
 ## Why
