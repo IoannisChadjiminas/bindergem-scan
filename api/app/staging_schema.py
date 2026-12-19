@@ -43,6 +43,12 @@ def _target(url: str) -> tuple[str, int | None, str]:
     return parts.hostname.lower(), parts.port, unquote(parts.path.lstrip("/"))
 
 
+def _branch_id(url: str) -> str:
+    """PlanetScale Postgres usernames are `<role>.<branch id>`; hosts are regional and shared."""
+    user = unquote(urlsplit(url.strip()).username or "")
+    return user.rsplit(".", 1)[1].lower() if "." in user else ""
+
+
 def check_target(url: str, catalogue_url: str, database_name: str) -> None:
     """Raise Refused unless this is a staging database and not the catalogue."""
     name = (database_name or "").strip()
@@ -56,9 +62,12 @@ def check_target(url: str, catalogue_url: str, database_name: str) -> None:
             cat_host, _, _cat_path = _target(catalogue_url)
         except Refused:
             raise Refused("PLANETSCALE_DATABASE_URL is not a postgres URL; cannot rule out the catalogue") from None
-        # PlanetScale names every database `postgres` and gives each its own host,
-        # so the same host is the same database.
-        if host == cat_host:
+        # PlanetScale names every database `postgres`, and hosts are regional (shared by
+        # many databases). The branch id in the username identifies the database.
+        target_branch, cat_branch = _branch_id(url), _branch_id(catalogue_url)
+        if not target_branch:
+            raise Refused("cannot read the PlanetScale branch id from DATABASE_URL_DIRECT's username")
+        if target_branch == cat_branch or (not cat_branch and host == cat_host):
             raise Refused("target is the catalogue database; refusing")
 
 

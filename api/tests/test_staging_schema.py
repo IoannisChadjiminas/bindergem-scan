@@ -24,9 +24,19 @@ def test_refuses_other_names(name):
         ss.check_target(TARGET, CAT, name)
 
 
-def test_refuses_catalogue_host():
+def test_refuses_catalogue_branch_even_with_another_role():
     with pytest.raises(ss.Refused, match="catalogue"):
-        ss.check_target(CAT.replace("ro.abc", "migrator.x"), CAT, NAME)
+        ss.check_target(CAT.replace("ro.abc", "migrator.abc"), CAT, NAME)
+
+
+def test_shared_regional_host_is_allowed_for_another_branch():
+    # PlanetScale Postgres hosts are regional: a different branch on the same host is fine.
+    ss.check_target(CAT.replace("ro.abc", "migrator.def"), CAT, NAME)
+
+
+def test_refuses_target_without_branch_id():
+    with pytest.raises(ss.Refused, match="branch id"):
+        ss.check_target("postgresql://migrator:pw@x.psdb.cloud:5432/postgres", CAT, NAME)
 
 
 def test_refuses_non_planetscale_and_bad_urls():
