@@ -22,6 +22,17 @@ CREATE INDEX IF NOT EXISTS portfolio_products_opened_idx
 """
 
 
+# docs/sql/portfolio-synced-at.sql: the time each install last synced its holdings.
+SYNCED_AT_SCHEMA = (
+    "ALTER TABLE portfolio_products ADD COLUMN IF NOT EXISTS synced_at timestamptz NOT NULL DEFAULT now()",
+    "CREATE INDEX IF NOT EXISTS portfolio_products_synced_idx ON portfolio_products (synced_at)",
+)
+
+
+class PortfolioSchemaMissing(RuntimeError):
+    """The portfolio database has no tables and this role cannot create them."""
+
+
 def schema_objects_exist(conn, names: tuple[str, ...]) -> bool:
     """Avoid startup DDL for a pre-provisioned restricted PostgreSQL role."""
     if isinstance(conn, sqlite3.Connection):
@@ -37,9 +48,16 @@ def schema_objects_exist(conn, names: tuple[str, ...]) -> bool:
 def ensure_portfolio_schema(conn) -> None:
     if schema_objects_exist(conn, ("portfolio_products", "portfolio_products_opened_idx")):
         return
-    for ddl in _SCHEMA.split(";"):
-        if ddl.strip():
-            conn.execute(ddl)
+    try:
+        for ddl in _SCHEMA.split(";"):
+            if ddl.strip():
+                conn.execute(ddl)
+    except Exception as exc:
+        conn.rollback()
+        raise PortfolioSchemaMissing(
+            "Portfolio database has no portfolio_products table and this role cannot create it "
+            "(%s). Run `python -m app.staging_schema` with the migration role first." % type(exc).__name__
+        ) from None
 
 
 def connect_portfolio(url: str):
