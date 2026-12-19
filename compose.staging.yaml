@@ -1,0 +1,40 @@
+# On-demand staging overlay (staging-ctl). Use with compose.dokploy.yaml:
+#   docker compose -f compose.dokploy.yaml -f compose.staging.yaml up -d --build --wait
+# Differences from Dokploy staging:
+#   - Only `web` joins the external `staging-edge` network (alias `web`; cloudflared routes
+#     staging-scan.bindergem.com to http://web:80). `api` must NOT join it: the product API's
+#     service also answers to `api` there. web reaches the scan api as bindergem-scan-api on
+#     this project's own default network.
+#   - Scan data is a bind of /mnt/staging-data/scan (the permanent Hetzner Volume), same paths
+#     in the container. Compose fails at start if that folder is missing.
+#   - The scraper is left out (SCRAPER_ENABLED stays false).
+#   - No Traefik labels and no dokploy-network.
+# The price guide and other price jobs follow their usual switches (DAILY_PRICES_ENABLED etc.).
+services:
+  api:
+    volumes: !override
+      - type: bind
+        source: /mnt/staging-data/scan
+        target: /data
+        bind:
+          create_host_path: false
+      - bindergem-scan-tmp:/tmp/bindergem-scan
+
+  scraper:
+    profiles: ["disabled-in-staging"]
+
+  web:
+    networks: !override
+      default: {}
+      staging-edge:
+        aliases:
+          - web
+    labels: !reset []
+
+volumes: !override
+  bindergem-scan-tmp:
+    name: bindergem-scan-tmp
+
+networks: !override
+  staging-edge:
+    external: true

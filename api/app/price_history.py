@@ -78,7 +78,13 @@ def bind(conn) -> None:
         try:
             ensure_schema(conn)
         except Exception as exc:
-            log.info("sales history schema failed error=%s", type(exc).__name__)
+            try:
+                conn.rollback()
+            except Exception:
+                pass
+            log.error(
+                "price history tables missing or not creatable; sales history is OFF "
+                "(on staging run `python -m app.staging_schema`) error=%s", type(exc).__name__)
             conn = None
     _sink = conn
 

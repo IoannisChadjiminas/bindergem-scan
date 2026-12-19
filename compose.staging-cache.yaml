@@ -1,0 +1,18 @@
+# Optional BuildKit cache on the permanent Volume. Needs a buildx builder with the
+# docker-container driver (the default `docker` driver cannot export a local cache):
+#   docker buildx create --name staging --driver docker-container --use
+#   COMPOSE_BAKE=true docker compose -f compose.dokploy.yaml -f compose.staging.yaml \
+#     -f compose.staging-cache.yaml build
+services:
+  api:
+    build:
+      cache_from:
+        - type=local,src=/mnt/staging-data/buildkit/scan-api
+      cache_to:
+        - type=local,dest=/mnt/staging-data/buildkit/scan-api,mode=max
+  web:
+    build:
+      cache_from:
+        - type=local,src=/mnt/staging-data/buildkit/scan-web
+      cache_to:
+        - type=local,dest=/mnt/staging-data/buildkit/scan-web,mode=max
